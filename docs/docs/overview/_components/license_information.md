@@ -13,10 +13,9 @@ While Renesas seeks to provide complete and accurate licensing information with 
 Please refer to the source code itself or license files included in the release package for details about the license or copyright information.
 
 
-!!! content-wrapper no-indent table-no-sort md-supportlist ""
+!!! content-wrapper no-indent table-minify ""
 
     {{ read_csv('docs/overview/_tables/hmi-sdk-v3.5.0.0-licenses.csv') }}
-
 
 The HMI SDK includes a sample movie that is a part of a movie 'Big Buck Bunny'.
 The sample movie in 1080p 30fps was created from the first 30 seconds of the movie (see also [README](https://github.com/renesas-rz/media/blob/main/Big_Buck_Bunny/README.md){: target=_blank }).
@@ -26,5 +25,3 @@ The sample movie in 1080p 30fps was created from the first 30 seconds of the mov
     (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org
 
 For more information, visit [https://peach.blender.org/](https://peach.blender.org/){: target=_blank }.
-
-

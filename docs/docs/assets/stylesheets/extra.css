@@ -804,3 +804,66 @@ p.hash + .language-bash code>span::before {
 a.md-source[target=_blank].footer-link::after {
   margin-top: 0.375em;
 }
+
+/* table minify */
+/* ============ */
+
+.table-minify {
+  /* 1. Hide the extra rows by default */
+  .hidden-row {
+    display: none;
+  }
+
+  table {
+    max-height: 26.6rem;
+    scrollbar-color: var(--renesas-primary-color-fg-blue) var(--renesas-primary-color-bg-blue);
+    scrollbar-width: thin;
+
+    thead,
+    tbody + thead {
+      position: sticky;
+      z-index: 1; /* Keeps header text floating above the body text */
+      background-color: var(--renesas-primary-color-fg-blue); /* IMPORTANT: Prevents data rows from bleeding through */
+    }
+
+    thead {
+      top: 0;
+      background: linear-gradient(
+        to bottom,
+        var(--renesas-primary-color-fg-blue),
+        var(--renesas-primary-color-fg-blue),
+        #000088D8 /*rgba(0, 0, 139, 0.85);*/ /* renesas primary blue like at 85% */
+      );
+      box-shadow: 0 4px 5px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    tbody {
+      margin: 6.6rem 0;
+    }
+
+    tbody + thead {
+      bottom: 0;
+      background: linear-gradient(
+        to top,
+        var(--renesas-primary-color-fg-blue),
+        var(--renesas-primary-color-fg-blue),
+        #000088D8 /*rgba(0, 0, 139, 0.85);*/ /* renesas primary blue like at 85% */
+      );
+      box-shadow: 0 -4px 5px -3px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  /* Styling for the toggle button */
+  .toggle-btn {
+    background-color: white;
+    color: var(--renesas-primary-color-fg-blue);
+    border: none;
+    padding: 4px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    text-decoration: underline;
+  }
+  .toggle-btn:hover {
+    background-color: white;
+  }
+}

@@ -16,6 +16,9 @@ def on_config(config, **kwargs):
     target = pwd + '/docs/_announcements/announcements.md'
     update_announcements(config, target)
 
+def on_page_content(html, **kwargs):
+    return minify_tables(html)
+
 # ------------------------------------------------------------------------------
 
 def create_symlink(base):
@@ -94,3 +97,29 @@ def update_announcements(config, target):
 
     extra = config['extra']
     extra['announcements'] = announcements_list
+
+# ------------------------------------------------------------------------------
+
+def minify_tables(html):
+    import markdown
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(html, features="lxml")
+    divs = soup.find_all('div', class_='table-minify')
+
+    keep = 10
+
+    if len(divs) > 0:
+        for div in divs:
+            table = div.find("table")
+            trs = table.find_all("tr")
+            i = 0
+            if len(trs) > keep:
+                for tr in trs:
+                    if i > keep:
+                        tr['class'] = ['hidden-row']
+
+                    else:
+                        i = i+1
+
+    return str(soup)
