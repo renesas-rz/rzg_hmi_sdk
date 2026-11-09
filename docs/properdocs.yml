@@ -130,16 +130,9 @@ plugins:
   - exclude:
       glob:
         - _*
+        - "*/_*"
         # - guidelines/_*/*
         - guidelines/*
-        - overview/_*/*
-        - getting_started/_*/*
-        - building_the_hmi_sdk_with_yocto/_*/*
-        - hmi_applications/_*/*
-        - wiki/_*/*
-        - faq/_*/*
-        - download/_*/*
-        - history/_*/*
         - demo/*
         - video/*
   - glightbox
