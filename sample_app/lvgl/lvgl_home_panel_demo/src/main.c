@@ -123,16 +123,16 @@ int main(int argc, char *argv[])
 	create_Home_Automation();
 	create_Weather_History();
 
-	int32_t timer_cnt = 0;
+	uint32_t last_pos_tick = 0;
+	uint32_t pos_wait = 0;
 	while(1)
 	{
 #ifdef RUNS_ON_WAYLAND
-		timer_cnt++;
-		/* Draw a seek bar every 200ms when playing audio */
-		if(music_state == 1 && timer_cnt > 40)
+		/* Update the seek bar and the playback time when playing audio */
+		if(music_state == 1 && lv_tick_elaps(last_pos_tick) >= pos_wait)
 		{
-			cb_print_position();
-			timer_cnt = 0;
+			pos_wait = cb_print_position();
+			last_pos_tick = lv_tick_get();
 		}
 		/* Handle any Wayland/LVGL timers/events */
 		time_till_next = lv_wayland_timer_handler();
@@ -153,6 +153,16 @@ int main(int argc, char *argv[])
 		} else 
 		{
 			sleep = time_till_next;
+		}
+		/* Do not oversleep the next playback position update */
+		if (music_state == 1)
+		{
+			uint32_t elapsed = lv_tick_elaps(last_pos_tick);
+			int remain = (elapsed >= pos_wait) ? 0 : (int)(pos_wait - elapsed);
+			if (sleep < 0 || sleep > remain)
+			{
+				sleep = remain;
+			}
 		}
 		while ((poll(&pfd, 1, sleep) < 0) && (errno == EINTR));
 #else /* FBDEV and EVDEV  */

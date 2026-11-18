@@ -69,7 +69,8 @@ static void Weather_History_btn_cb(lv_event_t* e);
     static void music_time_event_click_cb(lv_event_t * e);
     static void music_seek_cb(lv_event_t * e);
     static void music_loop_btn_click_cb(lv_event_t * e);
-    void cb_print_position(void);
+    static void music_reset_time_display(void);
+    uint32_t cb_print_position(void);
     LV_IMG_DECLARE(music_btn_loop_off_icon);
     LV_IMG_DECLARE(music_btn_loop_on_icon);
     LV_IMG_DECLARE(music_btn_next_icon);
@@ -359,6 +360,7 @@ static void Weather_History_btn_cb(lv_event_t* e)
         gst_element_set_state (pipeline, GST_STATE_NULL);
         music_setup(music_list[music_num].path);
         gst_element_set_state (pipeline, GST_STATE_PLAYING);
+        music_reset_time_display();
         lv_image_set_src(music_state_btn_icon, &music_btn_pause_icon);
         lv_label_set_text_fmt(music_num_text, "Playing %d of 3", music_num + 1);
         lv_image_set_src(music_image, music_list[music_num].img);
@@ -381,6 +383,7 @@ static void Weather_History_btn_cb(lv_event_t* e)
         gst_element_set_state (pipeline, GST_STATE_NULL);
         music_setup(music_list[music_num].path);
         gst_element_set_state (pipeline, GST_STATE_PLAYING);
+        music_reset_time_display();
         lv_image_set_src(music_state_btn_icon, &music_btn_pause_icon);
         lv_label_set_text_fmt(music_num_text, "Playing %d of 3", music_num + 1);
         lv_image_set_src(music_image, music_list[music_num].img);
@@ -388,6 +391,17 @@ static void Weather_History_btn_cb(lv_event_t* e)
         lv_label_set_text(music_artist, music_list[music_num].artist);
         music_state = 1;
         state = 2;
+    }
+
+    /* Second currently shown in time_text (-1: unknown, always redraw) */
+    static gint64 shown_sec = -1;
+
+    static void music_reset_time_display(void)
+    {
+        /* Show 00:00:00 until the position of the new track is available */
+        lv_slider_set_value(time_slider, 0, LV_ANIM_OFF);
+        lv_label_set_text(time_text, "00:00:00");
+        shown_sec = -1;
     }
 
     static void music_setup(char *music_pass)
@@ -521,9 +535,19 @@ static void Weather_History_btn_cb(lv_event_t* e)
         gst_element_seek_simple(pipeline, GST_FORMAT_TIME, GST_SEEK_FLAG_FLUSH , select_pos_time * GST_NSECOND);
     }
 
-    void cb_print_position(void)
+    /*
+     * Update the seek bar and the playback time.
+     * Returns the time (ms) until it should be called next: at most
+     * POS_UPDATE_MAX_MS, or just after the next second boundary so that
+     * the time display changes every 1 second without jitter.
+     */
+    #define POS_UPDATE_MAX_MS   (200)
+    #define POS_UPDATE_MARGIN_MS (25)   /* position is updated in steps of ~21ms */
+
+    uint32_t cb_print_position(void)
     {
         static gint64 cached_music_len = -1;
+        uint32_t next_wait = POS_UPDATE_MAX_MS;
         guint basesec = 0;
         guint hours = 0;
         guint minites = 0;
@@ -542,7 +566,7 @@ static void Weather_History_btn_cb(lv_event_t* e)
         if (cached_music_len <= 0)
         {
             /* Error because length cannot be obtained */
-            return;
+            return next_wait;
         }
 
         if (state == PLAYING || state == WAIT_POSITION)
@@ -566,10 +590,23 @@ static void Weather_History_btn_cb(lv_event_t* e)
                 music_time =  ((double)music_pos / (double)cached_music_len)*100 +0.1;
                 lv_slider_set_value(time_slider, (int)music_time, 0);
                 basesec = (guint)(music_pos / GST_SECOND);
-                hours =   basesec / 3600;
-                minites = (basesec % 3600) / 60;
-                seconds = basesec % 60;
-                lv_label_set_text_fmt(time_text, "%02u:%02u:%02u\n", hours, minites, seconds);
+                /* Redraw the time only when the second changes */
+                if ((gint64)basesec != shown_sec)
+                {
+                    hours =   basesec / 3600;
+                    minites = (basesec % 3600) / 60;
+                    seconds = basesec % 60;
+                    lv_label_set_text_fmt(time_text, "%02u:%02u:%02u\n", hours, minites, seconds);
+                    shown_sec = basesec;
+                }
+
+                /* Wake up just after the next second boundary */
+                {
+                    uint32_t to_next_sec = (uint32_t)(1000 - (music_pos % GST_SECOND) / GST_MSECOND)
+                                           + POS_UPDATE_MARGIN_MS;
+                    if (to_next_sec < next_wait)
+                        next_wait = to_next_sec;
+                }
             }
 
             if((loop_state == 1 && music_time >= 100) && state == PLAYING)
@@ -588,9 +625,12 @@ static void Weather_History_btn_cb(lv_event_t* e)
                 gst_element_set_state (pipeline, GST_STATE_NULL);
                 music_setup(music_list[music_num].path);
                 gst_element_set_state (pipeline, GST_STATE_PLAYING);
+                music_reset_time_display();
                 lv_image_set_src(music_state_btn_icon, &music_btn_pause_icon);
                 state = WAIT_LENGTH;
             }
         }
+
+        return next_wait;
     }
 #endif

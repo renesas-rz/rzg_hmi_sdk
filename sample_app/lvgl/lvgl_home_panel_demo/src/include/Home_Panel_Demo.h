@@ -22,7 +22,7 @@
     #define WAIT_LENGTH   (2)
     #define WAIT_POSITION (3)
     extern bool music_state;
-    extern void cb_print_position(void);
+    extern uint32_t cb_print_position(void);
     extern GstElement* pipeline;
     extern lv_obj_t* music_state_btn_icon;
     extern lv_obj_t* time_text;
