@@ -1,5 +1,4 @@
 import { defineConfig, loadEnv } from "vite";
-import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 export default ({ mode }) => {
   process.env = {
@@ -15,10 +14,6 @@ export default ({ mode }) => {
       outDir: "dist",
     },
     publicDir: "public",
-    plugins: [
-      // By default, Vite does not automatically polyfill Node.js modules
-      nodePolyfills()
-    ],
     define: {
       // By default, Vite doesn't include shims for NodeJS/
       // necessary for segment analytics lib to work
