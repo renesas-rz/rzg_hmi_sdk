@@ -23,6 +23,7 @@ bool sidebar_show = false;
 
 static void back_event_handler(lv_event_t* e);
 void update_menu_display(bool is_show);
+static void update_toggle_icon(bool is_show);
 void add_close_btn_to_menu();
 
 #ifdef	RUNS_ON_WAYLAND
@@ -74,6 +75,7 @@ void create_menu()
     /* set sidebar */
     tab = lv_obj_get_parent(sidebar);
     update_menu_display(sidebar_show);
+    update_toggle_icon(sidebar_show);
     lv_obj_send_event(lv_obj_get_child(lv_obj_get_child(lv_menu_get_cur_sidebar_page(menu), 0), 0), LV_EVENT_CLICKED, NULL);
 
     /* create sub page for item Dashboard */
@@ -223,10 +225,25 @@ void update_menu_display(bool is_show)
     }
 }
 
+static void update_toggle_icon(bool is_show)
+{
+    lv_obj_t* btn = lv_menu_get_sidebar_header_back_button(menu);
+    lv_obj_t* icon = lv_obj_get_child(btn, 0);
+
+    /* sidebar is on the right: closed -> "<" (open), opened -> ">" (close) */
+    lv_image_set_src(icon, is_show ? LV_SYMBOL_RIGHT : LV_SYMBOL_LEFT);
+}
+
 static void back_event_handler(lv_event_t* e)
 {
-    update_menu_display(!sidebar_show);
+    lv_obj_t* target = lv_event_get_target(e);
+
+    if (!lv_menu_back_button_is_root(menu, target))
+        return;
+
     sidebar_show = !sidebar_show;
+    update_menu_display(sidebar_show);
+    update_toggle_icon(sidebar_show);
 }
 
 
