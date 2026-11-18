@@ -51,7 +51,8 @@ void lsvp_quit_with_error(void)
 
 	app->quit_flag = 1;
 
-	lv_wayland_window_close(app->disp);
+	/* Let the main loop quit, since LVGL must not be called from the playback thread */
+	*app->end = true;
 }
 
 /** Change state of buttons

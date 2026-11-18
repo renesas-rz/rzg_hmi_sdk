@@ -171,9 +171,11 @@ int main(int argc, char *argv[])
 
 	lsvp_sample_app_quit();
 
-	lv_wayland_window_close(disp);
-
 	pthread_join(id_playback_thread, NULL);
+
+	/* Close the window after the playback thread has released GStreamer
+	 * resources, since lv_wayland_window_close() may call exit() */
+	lv_wayland_window_close(disp);
 
 	return 0;
 }
