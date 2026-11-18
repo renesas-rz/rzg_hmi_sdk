@@ -367,6 +367,7 @@ static void Weather_History_btn_cb(lv_event_t* e)
         lv_label_set_text(music_name, music_list[music_num].name);
         lv_label_set_text(music_artist, music_list[music_num].artist);
         music_state = 1;
+        music_end_state = 0;
         state = 2;
     }
 
@@ -390,6 +391,7 @@ static void Weather_History_btn_cb(lv_event_t* e)
         lv_label_set_text(music_name, music_list[music_num].name);
         lv_label_set_text(music_artist, music_list[music_num].artist);
         music_state = 1;
+        music_end_state = 0;
         state = 2;
     }
 
@@ -479,6 +481,12 @@ static void Weather_History_btn_cb(lv_event_t* e)
         /* music_stop */
         if(music_state == 0)
         {
+            if(music_end_state == 1)
+            {
+                /* The pipeline was stopped at the end of the track, so it restarts from the beginning */
+                music_reset_time_display();
+                music_end_state = 0;
+            }
             lv_image_set_src(music_state_btn_icon, &music_btn_pause_icon);
             gst_element_set_state (pipeline, GST_STATE_PLAYING);
             music_state = 1;
@@ -628,6 +636,15 @@ static void Weather_History_btn_cb(lv_event_t* e)
                 music_reset_time_display();
                 lv_image_set_src(music_state_btn_icon, &music_btn_pause_icon);
                 state = WAIT_LENGTH;
+            }
+            else if((loop_state == 0 && music_time >= 100) && state == PLAYING)
+            {
+                /* End of the track without loop: stop and show the play button */
+                music_time = 0;
+                gst_element_set_state (pipeline, GST_STATE_NULL);
+                lv_image_set_src(music_state_btn_icon, &music_btn_play_icon);
+                music_state = 0;
+                music_end_state = 1;
             }
         }
 
