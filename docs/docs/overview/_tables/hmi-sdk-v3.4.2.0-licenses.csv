@@ -1,0 +1,473 @@
+#,OSS Component,Lincense
+1,acl,LGPL-2.1-or-later & GPL-2.0-or-later
+2,adwaita-icon-theme,LGPL-3.0-only | CC-BY-SA-3.0
+3,alsa-lib,LGPL-2.1-only & GPL-2.0-or-later
+4,alsa-plugins,LGPL-2.1-only & GPL-2.0-or-later
+5,alsa-state,MIT & GPL-2.0-or-later
+6,alsa-topology-conf,BSD-3-Clause
+7,alsa-ucm-conf,BSD-3-Clause
+8,alsa-utils,GPL-2.0-only
+9,asciidoc,GPL-2.0-only
+10,at-spi2-core,LGPL-2.1-or-later
+11,attr,LGPL-2.1-or-later & GPL-2.0-or-later
+12,audio-init,MIT
+13,autoconf,GPL-3.0-or-later
+14,autoconf-archive,GPL-3.0-with-autoconf-exception
+15,automake,GPL-2.0-only
+16,avahi,GPL-2.0-or-later & LGPL-2.1-or-later
+17,babeltrace,MIT & GPL-2.0-only & LGPL-2.1-only
+18,babeltrace2,MIT & GPL-2.0-only & LGPL-2.1-only & BSD-2-Clause
+19,base-files,GPL-2.0-only
+20,base-passwd,GPL-2.0-only
+21,bash,GPL-3.0-or-later
+22,bash-completion,GPL-2.0-only
+23,bayer2raw,GPL-2.0-only
+24,bc,GPL-3.0-or-later
+25,bigbuckbunny-sample,CC-BY-3.0
+26,binutils,GPL-3.0-only
+27,binutils-cross-aarch64,GPL-3.0-only
+28,bison,GPL-3.0-only
+29,blktool,GPL-2.0-or-later
+30,blktrace,GPL-2.0-only
+31,bluez5,GPL-2.0-or-later & LGPL-2.1-or-later
+32,bmaptool,GPL-2.0-only
+33,bonnie++,GPL-2.0-only
+34,boost,BSL-1.0 & MIT & Python-2.0
+35,boost-build,BSL-1.0
+36,bptool,BSD-3-Clause
+37,brotli,MIT
+38,btrfs-tools,GPL-2.0-only & LGPL-2.1-or-later
+39,busybox,GPL-2.0-only & bzip2-1.0.4
+40,bzip2,bzip2-1.0.6 & GPL-3.0-or-later & Apache-2.0 & MS-PL & BSD-3-Clause & Zlib
+41,ca-certificates,GPL-2.0-or-later & MPL-2.0
+42,cairo,(MPL-1.1 | LGPL-2.1-only) & GPL-3.0-or-later
+43,cantarell-fonts,OFL-1.1 & Apache-2.0
+44,can-utils,GPL-2.0-only & BSD-3-Clause
+45,c-ares,MIT
+46,cargo,MIT | Apache-2.0
+47,cargo-c,MIT
+48,cdrtools,GPL-2.0-only & CDDL-1.0 & LGPL-2.1-or-later
+49,chromium-ozone-wayland,BSD-3-Clause & LGPL-2.0-or-later & LGPL-2.1-or-later
+50,chromiumpolicy,MIT
+51,chrpath,GPL-2.0-only
+52,ckermit,BSD-3-Clause
+53,clang,Apache-2.0-with-LLVM-exception
+54,clang-cross-aarch64,Apache-2.0-with-LLVM-exception
+55,cmake,BSD-3-Clause & BSD-1-Clause & MIT & BSD-2-Clause & curl
+56,compiler-rt,Apache-2.0-with-LLVM-exception
+57,concurrencykit,BSD-2-Clause & Apache-2.0
+58,connman,GPL-2.0-only
+59,connman-conf,GPL-2.0-only
+60,coremark,Apache-2.0
+61,coreutils,GPL-3.0-or-later
+62,createrepo-c,GPL-2.0-only
+63,cross-localedef,LGPL-2.1-only
+64,curl,curl
+65,cwautomacros,GPL-2.0-only
+66,dbus,AFL-2.1 | GPL-2.0-or-later
+67,debianutils,GPL-2.0-only & SMAIL_GPL
+68,debugedit,GPL-2.0-only & GPL-3.0-only & LGPL-2.1-only
+69,demo-launcher,MIT & OFL-1.1
+70,depmodwrapper-cross,MIT
+71,depot-tools,GPLv3
+72,desktop-file-utils,GPL-2.0-or-later
+73,diffutils,GPL-3.0-or-later
+74,dnf,GPL-2.0-only
+75,docbook-xml-dtd4,OASIS
+76,docbook-xsl-stylesheets,XSL
+77,dosfstools,GPL-3.0-only
+78,dropbear,MIT & BSD-3-Clause & BSD-2-Clause & PD
+79,dtc,GPL-2.0-only | BSD-2-Clause
+80,dwarfsrcfiles,GPL-2.0-or-later
+81,e2fsprogs,GPL-2.0-only & LGPL-2.0-only & BSD-3-Clause & MIT
+82,elfutils,( GPL-2.0-or-later | LGPL-3.0-or-later ) & GPL-3.0-or-later
+83,ell,LGPL-2.1-only
+84,erofs-utils,GPL-2.0-or-later
+85,ethtool,GPL-2.0-or-later
+86,expat,MIT
+87,faac,LGPL-2.0-or-later
+88,faad2,GPL-2.0-only
+89,file,BSD-2-Clause
+90,findutils,GPL-3.0-or-later
+91,fio,GPL-2.0-only
+92,firmware-pack,BSD-3-Clause
+93,flac,GFDL-1.2 & GPL-2.0-or-later & LGPL-2.1-or-later & BSD-3-Clause
+94,flash-writer,BSD-3-Clause
+95,flex,BSD-3-Clause & LGPL-2.0-or-later
+96,flutter-engine,BSD-3-Clause
+97,flutter-pi,MIT
+98,flutter-samples-animations,BSD-3-Clause
+99,flutter-samples-deeplink-store-example,BSD-3-Clause
+100,flutter-samples-material-3-demo,BSD-3-Clause
+101,flutter-sdk,BSD-3-Clause
+102,flutter-wayland-client,BSD-3-Clause
+103,fontconfig,MIT & MIT & PD
+104,freetype,(FTL | GPL-2.0-or-later) & MIT
+105,fribidi,LGPL-2.1-or-later
+106,gawk,GPL-3.0-only
+107,gcc,GPL-3.0-with-GCC-exception & GPL-3.0-only
+108,gcc-cross-aarch64,GPL-3.0-with-GCC-exception & GPL-3.0-only
+109,gcc-runtime,GPL-3.0-with-GCC-exception
+110,gdbm,GPL-3.0-only
+111,gdk-pixbuf,LGPL-2.1-or-later
+112,gettext,GPL-3.0-or-later & LGPL-2.1-or-later & MIT
+113,gettext-minimal,FSF-Unlimited
+114,git,GPL-2.0-only & GPL-2.0-or-later & BSD-3-Clause & MIT & BSL-1.0 & LGPL-2.1-or-later
+115,glib-2.0,LGPL-2.1-or-later & BSD-3-Clause & PD
+116,glibc,GPL-2.0-only & LGPL-2.1-or-later
+117,glibc-locale,GPL-2.0-only & LGPL-2.1-or-later
+118,glib-networking,LGPL-2.1-or-later
+119,glmark2,GPL-3.0-or-later & SGI-1
+120,gmp,GPL-2.0-or-later | LGPL-3.0-or-later
+121,gn,BSD-3-Clause & LGPL-2.0-or-later & LGPL-2.1-or-later
+122,gnome-desktop-testing,LGPL-2.0-or-later
+123,gnu-config,GPL-3.0-with-autoconf-exception
+124,gnupg,GPL-3.0-only & LGPL-3.0-only
+125,gnutls,GPL-3.0-or-later & LGPL-2.1-or-later
+126,go-binary,BSD-3-Clause
+127,gobject-introspection,LGPL-2.0-or-later & GPL-2.0-or-later & MIT
+128,go-cross-cortexa55,BSD-3-Clause
+129,go-helloworld,BSD-3-Clause
+130,go-runtime,BSD-3-Clause
+131,gperf,GPL-3.0-or-later
+132,gpgme,GPL-2.0-or-later & LGPL-2.1-or-later & GPL-3.0-or-later
+133,gptfdisk,GPL-2.0-only
+134,grep,GPL-3.0-only
+135,groff,GPL-3.0-only
+136,gstreamer1.0,LGPL-2.1-or-later
+137,gstreamer1.0-meta-base,MIT
+138,gstreamer1.0-omx,LGPL-2.1-or-later
+139,gstreamer1.0-plugins-bad,LGPL-2.1-or-later & GPL-2.0-or-later
+140,gstreamer1.0-plugins-base,LGPL-2.1-or-later
+141,gstreamer1.0-plugins-good,LGPL-2.1-or-later
+142,gstreamer1.0-plugins-ugly,LGPL-2.1-or-later & GPL-2.0-or-later
+143,gstreamer1.0-plugin-vspmfilter,LGPL-2.0-only
+144,gstreamer1.0-rtsp-server,LGPL-2.1-or-later
+145,gtk+3,LGPL-2.0-only & LGPL-2.0-or-later & LGPL-2.1-or-later
+146,gtk-doc,GPL-2.0-only
+147,harfbuzz,MIT
+148,hdparm,BSD-2-Clause & GPL-2.0-only & hdparm
+149,hicolor-icon-theme,GPL-2.0-only
+150,home-panel-demo,MIT & OFL-1.1
+151,i2c-tools,GPL-2.0-or-later
+152,icu,ICU
+153,iperf3,BSD-3-Clause
+154,iproute2,GPL-2.0-or-later
+155,iptables,GPL-2.0-or-later
+156,iso-codes,LGPL-2.1-only
+157,iw,ISC
+158,json-c,MIT
+159,json-glib,LGPL-2.1-only
+160,kbd,GPL-2.0-or-later & LGPL-2.0-or-later & GPL-3.0-or-later
+161,kernel-module-mali,GPL-2.0-only
+162,kernel-module-mmngr,GPL-2.0-only & MIT
+163,kernel-module-mmngrbuf,GPL-2.0-only & MIT
+164,kernel-module-uvcs-drv,GPL-2.0-only & MIT
+165,kernel-module-vspm,GPL-2.0-only & MIT
+166,kernel-module-vspmif,GPL-2.0-only & MIT
+167,kern-tools,GPL-2.0-only & MIT
+168,kexec-tools,GPL-2.0-only
+169,kmod,GPL-2.0-or-later & LGPL-2.1-or-later
+170,lame,LGPL-2.0-or-later
+171,ldconfig,GPL-2.0-or-later
+172,liba52,GPL-2.0-or-later
+173,libaio,LGPL-2.1-or-later
+174,libarchive,BSD-2-Clause
+175,libassuan,GPL-3.0-or-later & LGPL-2.1-or-later
+176,libatomic-ops,GPL-2.0-only & MIT
+177,libbsd,BSD-3-Clause & BSD-4-Clause & ISC & PD
+178,libcap,BSD-3-Clause | GPL-2.0-only
+179,libcap-ng,GPL-2.0-or-later & LGPL-2.1-or-later
+180,libcheck,LGPL-2.1-or-later
+181,libcomps,GPL-2.0-only
+182,libcxx,Apache-2.0-with-LLVM-exception
+183,libdaemon,LGPL-2.1-or-later
+184,libdnf,LGPL-2.1-or-later
+185,libdrm,MIT
+186,libedit,BSD-3-Clause
+187,libepoxy,MIT
+188,liberation-fonts,OFL-1.1
+189,libevdev,MIT
+190,libffi,MIT
+191,libgcc,GPL-3.0-with-GCC-exception & GPL-3.0-only
+192,libgcc-initial,GPL-3.0-with-GCC-exception
+193,libgcrypt,GPL-2.0-or-later & LGPL-2.1-or-later
+194,libgpg-error,GPL-2.0-or-later & LGPL-2.1-or-later
+195,libgudev,LGPL-2.1-only
+196,libical,LGPL-2.1-only | MPL-2.0
+197,libidn2,(GPL-2.0-or-later | LGPL-3.0-only) & GPL-3.0-or-later & Unicode-DFS-2016
+198,libinput,MIT
+199,libjpeg-turbo,IJG & BSD-3-Clause & Zlib
+200,libksba,GPL-3.0-or-later & (GPL-2.0-or-later | LGPL-3.0-or-later)
+201,libmd,BSD-3-Clause & BSD-2-Clause
+202,libmicrohttpd,LGPL-2.1-or-later
+203,libmnl,LGPL-2.1-or-later
+204,libmodulemd,MIT
+205,libmpc,LGPL-3.0-only
+206,libnewt,LGPL-2.0-only
+207,libnl,LGPL-2.1-only
+208,libnsl2,LGPL-2.1-only
+209,libnss-mdns,LGPL-2.1-or-later
+210,libogg,BSD-3-Clause
+211,libomxil,LGPL-2.1-or-later
+212,libpam,GPL-2.0-or-later | BSD-3-Clause
+213,libpcap,BSD-3-Clause
+214,libpciaccess,MIT & MIT
+215,libpcre,BSD-3-Clause
+216,libpcre2,BSD-3-Clause
+217,libpng,Libpng
+218,libpsl,MIT
+219,libpthread-stubs,MIT
+220,librepo,LGPL-2.1-only
+221,librsvg,LGPL-2.1-or-later
+222,libsamplerate0,BSD-2-Clause
+223,libseccomp,LGPL-2.1-only
+224,libsndfile1,LGPL-2.1-only
+225,libsocketcan,LGPL-2.1-only
+226,libsolv,BSD-3-Clause
+227,libsoup,LGPL-2.0-only
+228,libssh2,BSD-3-Clause
+229,libstd-rs,(MIT | Apache-2.0) & Unicode-3.0
+230,libtasn1,GPL-3.0-or-later & LGPL-2.1-or-later
+231,libtheora,BSD-3-Clause
+232,libtirpc,BSD-3-Clause
+233,libtool,GPL-2.0-only & LGPL-2.1-only
+234,libtool-cross,GPL-2.0-only & LGPL-2.1-only
+235,libtraceevent,GPL-2.0-or-later & LGPL-2.1-or-later
+236,libunistring,LGPL-3.0-or-later | GPL-2.0-or-later
+237,libunwind,MIT
+238,liburcu,LGPL-2.1-or-later & MIT
+239,libusb1,LGPL-2.1-or-later
+240,libuv,MIT
+241,libvorbis,BSD-3-Clause
+242,libwebp,BSD-3-Clause
+243,libx11,MIT & BSD-1-Clause & HPND & HPND-sell-variant & ISC
+244,libx11-compose-data,MIT & BSD-1-Clause & HPND & HPND-sell-variant & ISC
+245,libxau,MIT
+246,libxcb,MIT
+247,libxcomposite,MIT
+248,libxcrypt,LGPL-2.1-only
+249,libxcursor,MIT
+250,libxdamage,MIT
+251,libxdmcp,MIT
+252,libxext,MIT
+253,libxfixes,MIT
+254,libxft,MIT
+255,libxi,MIT & MIT
+256,libxkbcommon,MIT & MIT
+257,libxml2,MIT
+258,libxml-parser-perl,Artistic-2.0
+259,libxrandr,MIT
+260,libxrender,MIT
+261,libxslt,MIT
+262,libxtst,MIT
+263,libyaml,MIT
+264,linux-libc-headers,GPL-2.0-only
+265,linux-renesas,GPL-2.0-only
+266,lrzsz,GPL-2.0-or-later
+267,lttng-modules,LGPL-2.1-only & GPL-2.0-only & MIT
+268,lttng-tools,GPL-2.0-only & LGPL-2.1-only
+269,lttng-ust,LGPL-2.1-or-later & MIT & GPL-2.0-only
+270,lua,MIT
+271,luajit,MIT
+272,lvgl,MIT
+273,lvgl-home-panel-demo,MIT
+274,lz4,BSD-2-Clause | GPL-2.0-only
+275,lzlib,BSD-2-Clause
+276,lzo,GPL-2.0-or-later
+277,lzop,GPL-2.0-or-later
+278,m4,GPL-3.0-only
+279,make,GPL-3.0-only
+280,makedepend,MIT
+281,makedevs,GPL-2.0-only
+282,make-mod-scripts,GPL-2.0-only
+283,memtester,GPL-2.0-only
+284,mesa,MIT
+285,meson,Apache-2.0
+286,minicom,GPL-2.0-or-later
+287,mmngrbuf-user-module,MIT
+288,mmngr-user-module,MIT
+289,mobile-broadband-provider-info,PD
+290,mpeg2dec,GPL-2.0-or-later
+291,mpfr,LGPL-3.0-or-later
+292,mpg123,LGPL-2.1-only
+293,mtdev,MIT
+294,mtd-utils,GPL-2.0-or-later
+295,mtools,GPL-3.0-only
+296,nasm,BSD-2-Clause
+297,ncurses,MIT
+298,neard,GPL-2.0-only
+299,netbase,GPL-2.0-only
+300,nettle,LGPL-3.0-or-later | GPL-2.0-or-later
+301,nghttp2,MIT
+302,ninja,Apache-2.0
+303,nodejs,MIT & ISC & BSD-2-Clause & BSD-3-Clause & Artistic-2.0 & Apache-2.0
+304,npth,LGPL-2.0-or-later
+305,nspr,GPL-2.0-only | MPL-2.0 | LGPL-2.1-only
+306,nss,(MPL-2.0 & MIT) | (MPL-2.0 & GPL-2.0-or-later & MIT) | (MPL-2.0 & LGPL-2.1-or-later & MIT)
+307,numactl,GPL-2.0-only & LGPL-2.1-only
+308,ofono,GPL-2.0-only
+309,openssh,BSD-2-Clause & BSD-3-Clause & ISC & MIT
+310,openssl,Apache-2.0
+311,opkg-utils,GPL-2.0-or-later
+312,orc,BSD-2-Clause & BSD-3-Clause
+313,os-release,MIT
+314,packagegroup-base,MIT
+315,packagegroup-benchmark-tools,MIT
+316,packagegroup-core-boot,MIT
+317,packagegroup-core-ssh-dropbear,MIT
+318,packagegroup-core-tools-profile,MIT
+319,packagegroup-core-tools-testapps,MIT
+320,packagegroup-core-weston,MIT
+321,packagegroup-flutter-demo,MIT
+322,packagegroup-flutter-sdk-toolchain,MIT
+323,packagegroup-gstreamer1.0-plugins,MIT
+324,packagegroup-lvgl-demo,MIT
+325,packagegroup-multimedia-kernel,GPL-2.0-only & MIT
+326,packagegroup-multimedia-libs,GPL-2.0-only & MIT
+327,packagegroup-rz-browser,MIT
+328,packagegroup-rz-browser-cjk-fonts,MIT
+329,packagegroup-rzg-hmi-sdk-demo,MIT
+330,packagegroup-rz-vlp-tools,MIT
+331,pango,LGPL-2.0-or-later
+332,parted,GPL-3.0-or-later
+333,patch,GPL-3.0-only
+334,patchelf,GPL-3.0-only
+335,pbzip2,bzip2-1.0.6
+336,pciutils,GPL-2.0-or-later
+337,perf,GPL-2.0-only
+338,perl,Artistic-1.0 | GPL-1.0-or-later
+339,perlcross,Artistic-1.0 | GPL-1.0-or-later
+340,pigz,Zlib & Apache-2.0
+341,pinentry,GPL-2.0-only
+342,pixman,MIT & PD
+343,pkgconfig,GPL-2.0-or-later
+344,popt,MIT
+345,powertop,GPL-2.0-only
+346,ppp,BSD-3-Clause & BSD-3-Clause-Attribution & GPL-2.0-or-later & LGPL-2.0-or-later & PD & RSA-MD
+347,procps,GPL-2.0-or-later & LGPL-2.0-or-later
+348,pseudo,LGPL-2.1-only
+349,psmisc,GPL-2.0-only
+350,ptest-runner,GPL-2.0-or-later
+351,pulseaudio,LGPL-2.1-or-later & MIT & BSD-3-Clause
+352,python3,PSF-2.0
+353,python3-build,MIT
+354,python3-calver,Apache-2.0
+355,python3-dbus,MIT
+356,python3-dbusmock,GPL-3.0-only
+357,python3-docutils,PSF-2.0 & BSD-2-Clause & GPL-3.0-only
+358,python3-editables,MIT
+359,python3-flit-core,BSD-3-Clause
+360,python3-hatchling,MIT
+361,python3-importlib-metadata,Apache-2.0
+362,python3-installer,MIT
+363,python3-jinja2,BSD-3-Clause
+364,python3-kconfiglib,ISC
+365,python3-mako,MIT
+366,python3-markupsafe,BSD-3-Clause
+367,python3-more-itertools,MIT
+368,python3-packaging,Apache-2.0 | BSD-2-Clause
+369,python3-pathlib2,MIT
+370,python3-pathspec,MPL-2.0
+371,python3-pcpp,BSD-3-Clause
+372,python3-pip,MIT & Apache-2.0 & MPL-2.0 & LGPL-2.1-only & BSD-3-Clause & PSF-2.0 & BSD-2-Clause
+373,python3-pluggy,MIT
+374,python3-py,MIT
+375,python3-pycairo,LGPL-2.1-only & MPL-1.1
+376,python3-pygments,BSD-2-Clause
+377,python3-pygobject,LGPL-2.1-only
+378,python3-pyparsing,MIT
+379,python3-pyproject-hooks,MIT
+380,python3-setuptools,MIT
+381,python3-setuptools-scm,MIT
+382,python3-six,MIT
+383,python3-toml,MIT
+384,python3-tomli,MIT
+385,python3-trove-classifiers,Apache-2.0
+386,python3-typing-extensions,PSF-2.0
+387,python3-wheel,MIT
+388,python3-zipp,MIT
+389,qemu,GPL-2.0-only & LGPL-2.1-only
+390,qemuwrapper-cross,MIT
+391,quilt,GPL-2.0-only
+392,quota,GPL-2.0-or-later & LGPL-2.1-or-later
+393,re2c,PD
+394,readline,GPL-3.0-or-later
+395,rpcbind,BSD-3-Clause
+396,rpm,GPL-2.0-only
+397,rsync,GPL-3.0-or-later
+398,run-postinsts,MIT
+399,rust,(MIT | Apache-2.0) & Unicode-3.0
+400,rust-llvm,Apache-2.0-with-LLVM-exception
+401,sbc,GPL-2.0-or-later & LGPL-2.1-or-later
+402,seatd,MIT
+403,sed,GPL-3.0-or-later
+404,setserial,GPL-2.0-only
+405,shadow,BSD-3-Clause
+406,shadow-securetty,MIT
+407,shadow-sysroot,BSD-3-Clause | Artistic-1.0
+408,shared-mime-info,GPL-2.0-only
+409,slang,GPL-2.0-only
+410,socat,GPL-2.0-with-OpenSSL-exception
+411,source-han-sans-cn-fonts,OFL-1.1
+412,source-han-sans-jp-fonts,OFL-1.1
+413,source-han-sans-kr-fonts,OFL-1.1
+414,source-han-sans-tw-fonts,OFL-1.1
+415,speex,BSD-3-Clause
+416,speexdsp,BSD-3-Clause
+417,sqlite3,PD
+418,squashfs-tools,GPL-2.0-only
+419,stress-ng,GPL-2.0-only
+420,swig,BSD-3-Clause & GPL-3.0-only
+421,sysbench,GPL-2.0-only
+422,syslinux,GPL-2.0-or-later
+423,systemd,GPL-2.0-only & LGPL-2.1-or-later
+424,systemd-compat-units,MIT
+425,systemd-conf,MIT
+426,systemd-serialgetty,GPL-2.0-or-later
+427,systemd-systemctl,MIT
+428,systemtap,GPL-2.0-only
+429,taglib,LGPL-2.1-only | MPL-1.1
+430,tar,GPL-3.0-only
+431,tcf-agent,EPL-1.0 | EDL-1.0
+432,tcp-wrappers,BSD-1-Clause
+433,texinfo-dummy,MIT
+434,tomlc99,MIT
+435,trusted-firmware-a,BSD-3-Clause & MIT
+436,tzcode,PD & BSD-3-Clause
+437,tzdata,PD & BSD-3-Clause
+438,u-boot,GPL-2.0-or-later
+439,unifdef,BSD-2-Clause
+440,unzip,Info-ZIP
+441,update-rc.d,GPL-2.0-or-later
+442,usbutils,GPL-2.0-or-later & (GPL-2.0-only | GPL-3.0-only)
+443,utfcpp,BSL-1.0 & BSD-3-Clause
+444,util-linux,GPL-1.0-or-later & GPL-2.0-or-later & LGPL-2.1-or-later & BSD-2-Clause & BSD-3-Clause & BSD-4-Clause & MIT
+445,util-linux-libuuid,BSD-3-Clause
+446,util-macros,MIT & MIT
+447,v4l2-init,MIT
+448,v4l-gst,LGPL-2.1-or-later
+449,v4l-utils,GPL-2.0-only & LGPL-2.1-only
+450,vala,LGPL-2.1-only
+451,volatile-binds,MIT
+452,vspmif-user-module,MIT
+453,watchdog,GPL-2.0-or-later
+454,watchdog-config,MIT
+455,wayland,MIT
+456,wayland-protocols,MIT
+457,wayland-utils,MIT
+458,weston,MIT
+459,weston-init,MIT
+460,which,GPL-3.0-or-later
+461,wireless-regdb,ISC
+462,wpa-supplicant,BSD-3-Clause
+463,xcb-proto,MIT
+464,xkeyboard-config,MIT & MIT
+465,xmlto,GPL-2.0-only
+466,xorgproto,MIT
+467,xtrans,MIT
+468,xz,GPL-2.0-or-later & GPL-3.0-with-autoconf-exception & LGPL-2.1-or-later & PD
+469,yavta,GPL-2.0-only
+470,zip,Info-ZIP
+471,zlib,Zlib
+472,zstd,BSD-3-Clause | GPL-2.0-only

@@ -52,7 +52,4 @@ The version number of the HMI SDK consists of four numbers.
 This rule was effective from December 27, 2024.
 
 
-### Q. In the Chromium Home Panel Demo, the seek bar in the video player doesn't seem to be working.
-
-Please refresh the browser and try again.
 

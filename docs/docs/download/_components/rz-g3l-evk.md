@@ -1,7 +1,7 @@
 ## RZ/G3L Evaluation Board Kit (EVK)
 
 !!! content-wrapper no-indent ""
-    ![](images/rz-g3l-board-angle.png){ align=left width=400 style=max-width:35%; }
+    ![](images/rz-g3l-board-angle.png){ align=left width=350 style=max-width:35%; }
 
     [:material-developer-board: Get RZ/G3L EVK](https://www.renesas.com/en/design-resources/boards-kits/rz-g3l-evkit){ .md-button .md-button--primary .btn-yellow .btn-round target=_blank }
 
@@ -11,3 +11,8 @@
 
     [:octicons-download-16: Source Code<br><span class="btn-subtext">-Supplementary for HMI SDK Yocto Build Package</span>](https://www.renesas.com/document/sws/rzg-hmi-sdk-version-3501-source-code){ .md-button .btn-round target=_blank }
 
+    !!! note
+        Package details:
+
+        !!! content-wrapper no-indent table-no-sort ""
+            {{ read_csv('docs/download/_tables/pkg-info_rz-g3l-evk.csv') }}

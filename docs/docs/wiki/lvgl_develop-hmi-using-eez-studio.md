@@ -3,10 +3,10 @@
 !!! abstract "Page Information"
     The information provided on this page has been verified using the following SDK versions and evaluation kits (EVKs):
 
-    - ***HMI SDK v3.4.0.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G3E EVK***
-    - ***HMI SDK v3.4.1.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, and RZ/G2UL EVK***
+    - ***HMI SDK v3.5.0.1 (Yocto 5.0.14 (scarthgap), kernel 6.12) using RZ/G3L EVK***
+    - ***HMI SDK v3.4.1.0 (Yocto 5.0.14 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, RZ/G2UL, and RZ/G3E EVKs***
 
-    Last updated: ***March 26, 2026***
+    Last updated: ***Dec. 18, 2026***
 
 [EEZ Studio](https://www.envox.eu/studio/studio-introduction/) is a free and cross-platform tool that can be used for development of LVGL GUIs.
 It is an open-source tool licensed under [GPL v3](https://github.com/eez-open/studio/blob/master/LICENSE.TXT).
@@ -53,7 +53,7 @@ And it supports generating source code.
 1. Start EEZ Studio, select "File" on the left tab and choose "New Project".
   ![newproject-image](images/eezstudio/eezstudio_create-project-1.png)
 
-2. Select "LVGL", enter an arbitrary project name, select LVGL version '9.x', then press "Create Project".
+2. Select "LVGL", enter an arbitrary project name, select LVGL version '9.2.2', then press "Create Project".
   ![createproject-image](images/eezstudio/eezstudio_create-project-2.png)
 
 #### Creating GUI
@@ -105,10 +105,22 @@ Add the image files added in Add Image Files.
 
 #### Generating C source code
 
-1. Open the created UI project in EEZ Studio
-  ![U1-sample-image](images/eezstudio/eezstudio_generate-code-1.png)
+1. Create a UI project (see the instructions for creating a project).
+  ![U1-sample-image](images/eezstudio/eezstudio_generate-code-4.png)
+  
+2. Drag and drop the panel from the red box, and then drag to adjust its size as shown in the figure below.
+  ![U1-sample-image](images/eezstudio/eezstudio_generate-code-5.png)
+  
+3. Drag and drop the textarea from the red box and place it in the position shown in the figure below.
+  ![U1-sample-image](images/eezstudio/eezstudio_generate-code-6.png)
+  
+4. Enter “EEZ_SAMPLE_APP” into the text area.
+  ![U1-sample-image](images/eezstudio/eezstudio_generate-code-7.png)
+  
+5. Drag and drop the button from the red box and place it in the position shown in the figure below.
+  ![U1-sample-image](images/eezstudio/eezstudio_generate-code-8.png)
 
-2. Generate source code by following the steps below.
+6. Generate source code by following the steps below.
 
 	- 2.1. Preservation
 
@@ -117,8 +129,8 @@ Add the image files added in Add Image Files.
 	- 2.3. Build and generate source code
 	![UI-build-image](images/eezstudio/eezstudio_generate-code-2.png)
 
-3. Source code is generated.
-Source files are generated in the source folder in the project within eez-project.
+8. Source code is generated.
+Source files are generated in the src folder in the project within eez-project.
   ![code-generate-image](images/eezstudio/eezstudio_generate-code-3.png)
 
 #### Implementation of events
@@ -131,10 +143,8 @@ Source files are generated in the source folder in the project within eez-projec
 	2. Select "New Action" and set the event name, then generate source code as described in the previouse section.
 	![event-setting-image2](images/eezstudio/eezstudio_implement-event-2.png)
 
-	3. Go to "User Actions", select the event created in the previous step, and copy the generated event callback template to screen.c.
-	![event-setting-image3](images/eezstudio/eezstudio_implement-event-3.png)
-
-2. Implement the generated event callback in C language.
+#### When implementing a feature where the color changes when a button is clicked.
+1. Copy the following callback function to the last line of `screens.c`.
 In this example, color of the button is changed in the event callback function.
 
 ```
@@ -147,9 +157,33 @@ void action_push(lv_event_t *e) {
 }
 ```
 
-#### Implementation of screen transitions
+```
+If you install EEZSTUDIO on a Windows PC
+C:/Users/[username]/eez-projects/[project-name]/src/ui/screens.c
 
-- For screen transitions, a screen ID is assigned to each page in screen.h when a multi-page UI is created in EEZ Studio.
+If you install EEZSTUDIO on a Linux PC
+/home/[username]/eez-projects/[project-name]/src/ui/screens.c
+```
+
+#### Implementation of screen transitions
+1. Click the red box.
+   ![event-setting-image3](images/eezstudio/eezstudio_implement-event-4.png)
+2. Click the + button.
+   ![event-setting-image4](images/eezstudio/eezstudio_implement-event-5.png))
+3. Enter the name of the screen you are navigating to.
+   ![event-setting-image5](images/eezstudio/eezstudio_implement-event-6.png))
+4. The screen to which the user will be redirected is created.To add a component to the screen, follow the steps in “Creating a Project.”.
+   ![event-setting-image6](images/eezstudio/eezstudio_implement-event-7.png))
+5. Generate source code by following the steps below.
+
+	- 2.1. Preservation
+
+	- 2.2. Check the settings.
+
+	- 2.3. Build and generate source code
+	![UI-build-image](images/eezstudio/eezstudio_generate-code-2.png)
+   
+6. For screen transitions, a screen ID is assigned to each page in screen.h when a multi-page UI is created in EEZ Studio.
 ```bash title="screen.h"
 enum ScreensEnum {
 	SCREEN_ID_MAIN = 1,
@@ -157,12 +191,19 @@ enum ScreensEnum {
 };
 ```
 
-- To perform screen transitions, implement them in the event callbacks by yourself using the C language.
-In this example, screen transition is implemented in an event callback is.
+7. To handle screen transitions, copy the event callback to the last line of `screens.c`.Replace SCREEN_ID_SECOND with the name of the screen to which SCREEN_ID_ leads, as listed in screens.h.
 ```
 void action_push(lv_event_t *e) {
 	loadScreen(SCREEN_ID_SECOND);
 }
+```
+
+```
+If you install EEZSTUDIO on a Windows PC
+C:/Users/[username]/eez-projects/[project-name]/src/ui/screens.c
+
+If you install EEZSTUDIO on a Linux PC
+/home/[username]/eez-projects/[project-name]/src/ui/screens.c
 ```
 
 ### 2. Build LVGL GUI applications
@@ -225,10 +266,11 @@ chmod +x <executable file name>
 
 !!! success "Tip"
 	When building your application using this Makefile, set the machine name to one of the following values as shown below.
-
-	* for RZ/G3E EVK: `smarc-rzg3e` 
+        
 	* for RZ/G2L EVK: `smarc-rzg2l` 
-	* for RZ/G2LC EVK: `smarc-rzg2lc` 
+	* for RZ/G2LC EVK: `smarc-rzg2lc`
+	* for RZ/G3E EVK: `smarc-rzg3e` 
+	* for RZ/G3L EVK: `smarc-rzg3l`
 
 	```bash
 	MACHINE=<machine name> make

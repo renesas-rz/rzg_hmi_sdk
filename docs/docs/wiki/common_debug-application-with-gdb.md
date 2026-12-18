@@ -3,9 +3,10 @@
 !!! abstract "Page Information"
     The information provided on this page has been verified using the following SDK versions and evaluation kits (EVKs):
 
-    - ***HMI SDK v2.3.0.0 (Yocto 3.1.31 (dunfell), kernel 5.10) using RZ/G2L, RZ/G2LC, and RZ/G2UL EVK***
+    - ***HMI SDK v3.5.0.1 (Yocto 5.0.14 (scarthgap), kernel 6.12) using RZ/G3L EVK***
+    - ***HMI SDK v3.4.2.0 (Yocto 5.0.14 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, RZ/G2UL EVK, and RZ/G3E EVKs***
 
-    Last updated: ***December 23, 2025***
+    Last updated: ***Dec. 18, 2026***
 
 This guide describes the use of GDB to debug programs created in C on the EVK.
 For more detailed information about GDB, refer to [Debugging with GDB](https://ftp.gnu.org/old-gnu/Manuals/gdb/html_chapter/gdb_toc.html).
@@ -66,30 +67,78 @@ This chapter explains how to prepare for debugging an application and how to sta
 
 The gdb command is not installed in the HMI SDK environment by default.
 To install gdb, you need to build HMI SDK environment after changing configuration.
-To build HMI SDK environment, see [How to Build HMI SDK](../../how_to_build_hmi_sdk/).
+To build HMI SDK environment, see [Building the HMI SDK with Yocto](../../building_the_hmi_sdk_with_yocto/).
 In the build procedure, modify configuration file before you run bitbake command.
 
-1. Open the configuration file
-```bash
-cd ${WORK}/build
-vim conf/local.conf
-```
-{: .dollar }
+=== "RZ/G2L, RZ/G2LC, RZ/G2UL, RZ/G3E"
 
-1. Add the following settings to the configuration files
-```
-WHITELIST_GPL-3.0 += " tools-debug gdb autoconf-native bison-native gettext-native gnu-config-native readline"
-IMAGE_INSTALL_append = " gdb"
-EXTRA_IMAGE_FEATURES_append = " tools-debug"
-```
+	1. Open the configuration file
+	```bash
+	cd ${WORK}/build
+	vim conf/local.conf
+	```
+	{: .dollar }
 
-2. Run bitbake with gdb alone to make sure no error occurs.
-```bash
-MACHINE=${BOARD} bitbake gdb
-```
-{: .dollar }
+	2. Add the following settings to the configuration files
+	```
+	INCOMPATIBLE_LICENSE_EXCEPTIONS:append = " gdb:GPL-3.0-only autoconf-native:GPL-3.0-only bison-native:GPL-3.0-only gettext-native:GPL-3.0-only gnu-config-native:GPL-3.0-only readline:GPL-3.0-only"
+	IMAGE_INSTALL:append = " gdb"
+	EXTRA_IMAGE_FEATURES:append = " tools-debug"
+	```
 
-3. Run bitbake to build images (See [How to Build HMI SDK](../../how_to_build_hmi_sdk/).)
+	3. Run bitbake with gdb alone to make sure no error occurs.
+	```bash
+	MACHINE=${BOARD} bitbake gdb
+	```
+	{: .dollar }
+
+	4. Run bitbake to build images (See [Building the HMI SDK with Yocto](../../building_the_hmi_sdk_with_yocto/).)
+	5. Create the SDK toolchain. (See [Building the HMI SDK with Yocto](../../building_the_hmi_sdk_with_yocto/).)
+
+=== "RZ/G3L"
+
+	1. Open the configuration file
+	```bash
+	cd ${WORK}/build
+	vim conf/local.conf
+	```
+	{: .dollar }
+
+	2. Add the following settings to the configuration files
+	```
+	INCOMPATIBLE_LICENSE_EXCEPTIONS:append = " gdb:GPL-3.0-only autoconf-native:GPL-3.0-only bison-native:GPL-3.0-only gettext-native:GPL-3.0-only gnu-config-native:GPL-3.0-only readline:GPL-3.0-only"
+	IMAGE_INSTALL:append = " gdb"
+	EXTRA_IMAGE_FEATURES:append = " tools-debug"
+	```
+
+	3. Create `meta-rz-demos/recipes-devtools/strace/strace_%.bbappend` and enter the following content:
+	```
+	EXTRA_OECONF += "--enable-bundled=yes"
+	```
+	
+	4. Add the following to `meta-rz-demos/recipes-apps/home-panel-demo/home-panel-demo_git.bb`.
+	```
+	do_configure[network] = "1"
+	```
+
+	5. Add the following to `meta-flutter/meta-flutter-apps/recipes-graphics/flutter-apps/first-party/flutter-samples-deeplink-store-example_1.0.0.bb`.
+	```
+	do_compile[network] = "1"
+	```
+
+	6. Add the following to `meta-flutter/meta-flutter-apps/recipes-graphics/flutter-apps/first-party/flutter-samples-material-3-demo_1.0.0.bb`.
+	```
+	do_compile[network] = "1"
+	```
+
+	7. Run bitbake with gdb alone to make sure no error occurs.
+	```bash
+	MACHINE=${BOARD} bitbake gdb
+	```
+	{: .dollar }
+
+	8. Run bitbake to build images (See [Building the HMI SDK with Yocto](../../building_the_hmi_sdk_with_yocto/).)
+	9. Create the SDK toolchain. (See [Building the HMI SDK with Yocto](../../building_the_hmi_sdk_with_yocto/).)
 
 ### 1-1. Give debugging symbols and execute compilation
 
@@ -100,12 +149,12 @@ Add the -g flag to the Makefile. Add the -O0 flag to disable optimization.
 APP = testprog
 SRC = main.c
 all: $(APP)
-CC = gcc
+CC ?= gcc
 CFLAGS = -g -O0 -Wall
 $(APP):
-        $(CC) -o $(APP) $(SRC) $(CFLAGS)
+	$(CC) -o $(APP) $(SRC) $(CFLAGS)
 clean:
-        rm -rf $(APP)
+	rm -rf $(APP)
 ```
 The source code should be the following.
 ```bash title="main.c"
@@ -131,10 +180,19 @@ int main(int argc, char** argv)
    return 0;
 }
 ```
+Compilation is performed using the SDK toolchain.  
+Please install and enable the toolchain. (See [HMI Applications](../../hmi_applications/).)  
+Once the toolchain is enabled, run the compilation.
+```
+make
+```
 
 ### 1-2. Execute the created program in GDB
 
-Execute gdb with the program compiled with the -g flag as an argument.
+You need to transfer the app's executable file and main.c to the EVK board.  
+For instructions on how to transfer data to the EVK board, See [HMI Applications](../../hmi_applications/).
+
+Run gdb with the executable file of the transferred app as an argument.
 ```
 # gdb testprog
 ...
@@ -146,7 +204,9 @@ Reading symbols from testprog...
 The gdb prompt will be invoked, and the program will run when the run command is executed. When specifying arguments, enter arg1, arg2, and so on.
 ```
 (gdb) run arg1 arg2
-Starting program: /home/root/debug/testprog arg1 arg2
+Starting program: /root/testprog arg1 arg2
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 ```
 
 ### 1-3. Stops a program running in GDB
@@ -161,7 +221,9 @@ Kill the program being debugged? (y or n) y
 To run the program again, execute the run command.
 ```
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog arg1 arg2
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 ```
 
 ### 1-4. Exit GDB
@@ -210,14 +272,15 @@ This chapter explains how to interrupt a program while it is running and proceed
 Start the program.
 ```
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 ```
 Then Ctrl+C to send a signal and stop execution.
 ```
 ^C
 Program received signal SIGINT, Interrupt.
-0x000055555555516e in main (argc=1, argv=0x7fffffffe3a8) at main.c:16
-16          func1(num);
+0x0000aaaaaaaa0838 in main (argc=1, argv=0xfffffffffba8) at main.c:15
 (gdb)
 ```
 
@@ -234,15 +297,16 @@ Continuing.
 Use the list command to display the code around the point where the program was interrupted.
 ```
 (gdb) list
-11        int num = 1;
-12        while(1){
-13          if(num > 5000){
-14            break;
-15          }
-16          func1(num);
-17        }
-18        return 0;
-19      }
+10      int main(int argc, char** argv)
+11      {
+12         int num;
+13         num = 1;
+14         while(1){
+15            if(num > 5000){
+16               break;
+17            }
+18            func1(num);
+19         }
 20
 (gdb)
 ```
@@ -253,24 +317,20 @@ To execute one line of code at a time with the program suspended, use the next o
 The next command advances the program one line, and if there is a function, it skips over the function call and executes the next code.
 ```
 (gdb) next
-16          func1(num);
+main (argc=1, argv=0xfffffffffba8) at main.c:15
+15            if(num > 5000){
 (gdb) next
-13          if(num > 5000){
+18            func1(num);
+(gdb) next
+15            if(num > 5000){
 ```
 The step command advances the program one line and moves inside the function, if any.
 ```
 (gdb) step
-16          func1(num);
+18            func1(num);
 (gdb) step
-func1 (num=1) at main.c:4
-4       {
-(gdb) step
-6         sum += num;
-(gdb) step
-7       }
-(gdb) step
-main (argc=1, argv=0x7fffffffe3a8) at main.c:13
-13          if(num > 5000){
+func1 (num=1) at main.c:6
+6          sum += num;
 ```
 
 ### 2-5. Check the contents of program variables
@@ -295,9 +355,19 @@ To change the contents of a variable, use the set command.
 Use the call command to call any function.
 ```
 (gdb) call func1(1)
+$4 = 129431851
+(gdb) call func1(1)
+$5 = 129431852
+(gdb) call func1(2)
+$6 = 129431854
 (gdb) step
-func1 (num=1) at main.c:4
-4       {
+8       }
+(gdb) call func1(4)
+$7 = 129431858
+(gdb) call func1(10)
+$8 = 129431868
+(gdb) call func1(10)
+$9 = 129431878
 (gdb)
 ```
 
@@ -308,9 +378,9 @@ The return value is also displayed when the command is executed.
 ```
 (gdb) finish
 Run till exit from #0  func1 (num=1) at main.c:6
-main (argc=1, argv=0x7fffffffe3a8) at main.c:14
-14          if(num > 5000){
-Value returned is $3 = 287125699
+main (argc=1, argv=0xfffffffffba8) at main.c:15
+15            if(num > 5000){
+Value returned is $10 = 129431879
 (gdb)
 ```
 
@@ -326,23 +396,29 @@ When set to line
 If there is only one source file, specify only the number of lines.
 ```
 (gdb) break 14
-Breakpoint 1 at 0x1167: file main.c, line 14.
+Breakpoint 1 at 0x834: file main.c, line 15.
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
-Breakpoint 1, main (argc=1, argv=0x7fffffffe3a8) at main.c:14
-14          if(num > 5000){
+Breakpoint 1, main (argc=1, argv=0xfffffffffbc8) at main.c:15
+warning: Source file is more recent than executable.
+15            if(num > 5000){
 (gdb)
 ```
 If there are multiple source files, specify the file name and number of lines.
 ```
 (gdb) break main.c:6
-Breakpoint 1 at 0x1134: file main.c, line 6.
+Breakpoint 1 at 0x7e4: file main.c, line 6.
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
 Breakpoint 1, func1 (num=1) at main.c:6
-6         sum += num;
+warning: Source file is more recent than executable.
+6          sum += num;
 (gdb)
 ```
 
@@ -351,12 +427,17 @@ Breakpoint 1, func1 (num=1) at main.c:6
 When setting to a function, specify the function name.
 ```
 (gdb) break func1
-Breakpoint 1 at 0x1129: file main.c, line 4.
+warning: could not convert 'func1' from the host encoding (ANSI_X3.4-1968) to UTF-32.
+This normally should not happen, please file a bug report.
+Breakpoint 1 at 0x7e4: file main.c, line 6.
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
-Breakpoint 1, func1 (num=21845) at main.c:4
-4       {
+Breakpoint 1, func1 (num=1) at main.c:6
+warning: Source file is more recent than executable.
+6          sum += num;
 (gdb)
 ```
 
@@ -366,7 +447,7 @@ Use the info breakpoints command to display a list of all currently set breakpoi
 ```
 (gdb) info breakpoint
 Num     Type           Disp Enb Address            What
-1       breakpoint     keep y   0x0000555555555129 in func1 at main.c:4
+1       breakpoint     keep y   0x0000aaaaaaaa07e4 in func1 at main.c:6
         breakpoint already hit 1 time
 (gdb)
 ```
@@ -378,12 +459,13 @@ The argument must be a breakpoint number to be obtained with info breakpoints.
 Disabled breakpoints will have an Enb of n. run execution will not stop at breakpoints.
 ```
 (gdb) disable 1
-(gdb) info breakpoints
+(gdb) info breakpoint
 Num     Type           Disp Enb Address            What
-1       breakpoint     keep n   0x0000555555555129 in func1 at main.c:4
-        breakpoint already hit 1 time
+1       breakpoint     keep n   0x00000000000007e4 in func1 at main.c:6
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
 ```
 
@@ -401,12 +483,17 @@ Since the variable to be specified must be in the current scope, it should be us
 Set a breakpoint in the main function.
 ```
 (gdb) break main
-Breakpoint 1 at 0x114d: file main.c, line 11.
+warning: could not convert 'main' from the host encoding (ANSI_X3.4-1968) to UTF-32.
+This normally should not happen, please file a bug report.
+Breakpoint 1 at 0x82c: file main.c, line 13.
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
-Breakpoint 1, main (argc=21845, argv=0x0) at main.c:11
-11      {
+Breakpoint 1, main (argc=1, argv=0xfffffffffbc8) at main.c:13
+warning: Source file is more recent than executable.
+13         num = 1;
 ```
 Set watchpoints in the num variable.
 ```
@@ -419,10 +506,10 @@ Stops when writing num variables.
 ```
 Hardware watchpoint 2: num
 
-Old value = 0
+Old value = 2
 New value = 1
-main (argc=1, argv=0x7fffffffe3a8) at main.c:14
-14          if(num > 5000){
+main (argc=1, argv=0xfffffffffbc8) at main.c:15
+15            if(num > 5000){
 (gdb)
 ```
 
@@ -434,12 +521,17 @@ Usage notes are the same as for the watch command.
 Set a breakpoint in the func1 function.
 ```
 (gdb) break func1
-Breakpoint 1 at 0x1129: file main.c, line 4.
+warning: could not convert 'func1' from the host encoding (ANSI_X3.4-1968) to UTF-32.
+This normally should not happen, please file a bug report.
+Breakpoint 1 at 0x7e4: file main.c, line 6.
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
-Breakpoint 1, func1 (num=21845) at main.c:4
-4       {
+Breakpoint 1, func1 (num=1) at main.c:6
+warning: Source file is more recent than executable.
+6          sum += num;
 ```
 Stops when sum variable is read.
 ```
@@ -464,13 +556,17 @@ Usage notes are the same as for the watch command.
 Set a breakpoint in the func1 function.
 ```
 (gdb) break func1
-Breakpoint 1 at 0x1129: file main.c, line 4.
+warning: could not convert 'func1' from the host encoding (ANSI_X3.4-1968) to UTF-32.
+This normally should not happen, please file a bug report.
+Breakpoint 1 at 0x7e4: file main.c, line 6.
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
-Breakpoint 1, func1 (num=21845) at main.c:4
+Breakpoint 1, func1 (num=1) at main.c:6
 warning: Source file is more recent than executable.
-4       {
+6          sum += num;
 ```
 Stops when reading/writing sum variables.
 ```
@@ -506,7 +602,7 @@ Use the info breakpoints command to display a list of all currently set watchpoi
 ```
 (gdb) info breakpoints
 Num     Type           Disp Enb Address            What
-1       breakpoint     keep y   0x0000555555555129 in func1 at main.c:4
+1       breakpoint     keep y   0x0000aaaaaaaa07e4 in func1 at main.c:6
         breakpoint already hit 1 time
 2       acc watchpoint keep y                      sum
         breakpoint already hit 2 times
@@ -522,20 +618,20 @@ Disabled watchpoints will have an Enb of n. run execution will not stop at the w
 (gdb) disable 2
 (gdb) info breakpoints
 Num     Type           Disp Enb Address            What
-1       breakpoint     keep y   0x0000555555555129 in func1 at main.c:4
+1       breakpoint     keep y   0x0000aaaaaaaa07e4 in func1 at main.c:6
         breakpoint already hit 1 time
 2       acc watchpoint keep n                      sum
         breakpoint already hit 2 times
 (gdb) continue
 Continuing.
 
-Breakpoint 1, func1 (num=1) at main.c:4
-4       {
+Breakpoint 1, func1 (num=1) at main.c:6
+6          sum += num;
 (gdb) continue
 Continuing.
 
-Breakpoint 1, func1 (num=1) at main.c:4
-4       {
+Breakpoint 1, func1 (num=1) at main.c:6
+6          sum += num;
 (gdb)
 ```
 
@@ -549,8 +645,8 @@ The execution status of the function can be checked by analyzing the stack frame
 Use the backtrace command to obtain a backtrace, which is information about the caller of a function.
 ```
 (gdb) backtrace
-#0  func1 (num=1) at main.c:4
-#1  0x000055555555517a in main (argc=1, argv=0x7fffffffe3a8) at main.c:17
+#0  func1 (num=1) at main.c:6
+#1  0x0000aaaaaaaa084c in main (argc=1, argv=0xfffffffffbc8) at main.c:18
 (gdb)
 ```
 
@@ -560,8 +656,8 @@ To change the stack frame, use the frame command.
 Get the frame number with the backtrace command and use it as an argument.
 ```
 (gdb) frame 1
-#1  0x000055555555517a in main (argc=1, argv=0x7fffffffe3a8) at main.c:17
-17          func1(num);
+#1  0x0000aaaaaaaa084c in main (argc=1, argv=0xfffffffffbc8) at main.c:18
+18            func1(num);
 (gdb)
 ```
 
@@ -571,14 +667,14 @@ Three commands to check the contents of the current stack frame are described.
 The info frame command outputs detailed information such as register values for the current stack frame.
 ```
 (gdb) info frame
-Stack level 1, frame at 0x7fffffffe2c0:
- rip = 0x55555555517a in main (main.c:17); saved rip = 0x7ffff7de4083
- caller of frame at 0x7fffffffe290
+Stack level 1, frame at 0xfffffffffa50:
+ pc = 0xaaaaaaaa084c in main (main.c:18); saved pc = 0xfffff7e28474
+ caller of frame at 0xfffffffffa20
  source language c.
- Arglist at 0x7fffffffe288, args: argc=1, argv=0x7fffffffe3a8
- Locals at 0x7fffffffe288, Previous frame's sp is 0x7fffffffe2c0
+ Arglist at 0xfffffffffa20, args: argc=1, argv=0xfffffffffbc8
+ Locals at 0xfffffffffa20, Previous frame's sp is 0xfffffffffa50
  Saved registers:
-  rbp at 0x7fffffffe2b0, rip at 0x7fffffffe2b8
+  x29 at 0xfffffffffa20, x30 at 0xfffffffffa28
 (gdb)
 ```
 The info locals command displays a list of local variables and their values for the current stack frame.
@@ -591,7 +687,7 @@ The info args command displays a list of arguments for the current stack frame.
 ```
 (gdb) info args
 argc = 1
-argv = 0x7fffffffe3a8
+argv = 0xfffffffffbc8
 (gdb)
 ```
 
@@ -639,25 +735,26 @@ For help, type "help".
 Type "apropos word" to search for commands related to "word"...
 Reading symbols from testprog...
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/sample_6-1/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
 ```
 The program is interrupted by Ctrl+C because it falls into an infinite loop.
 ```
 ^C
 Program received signal SIGINT, Interrupt.
-func1 (num=1) at main.c:8
-8       }
+0x0000aaaaaaaa07ec in func1 (num=1) at main.c:6
+warning: Source file is more recent than executable.
+6          sum += num;
 (gdb)
 ```
 Advance the program with the next command.
 ```
 (gdb) next
-main (argc=1, argv=0x7fffffffe3a8) at main.c:15
-15          if(num > 5000){
+8       }
 (gdb) next
-18          func1(num);
-(gdb) next
+main (argc=1, argv=0xfffffffffb88) at main.c:15
 15          if(num > 5000){
 (gdb) next
 18          func1(num);
@@ -745,21 +842,39 @@ getdata (cnt=106 'j') at main3.c:6
 Since the loop does not end, we confirmed that if we advance the program with the step command until cnt reaches 300,  
 which is the intended end condition, cnt returns to 0 in the middle of the loop.  
 ```
-(gdb)step
-getdata (cnt=255 '\377') at main3.c:6
-6       {
-(gdb)step
+(gdb) step
+getdata (cnt=253 '\375') at main.c:7
 7         return (int)cnt*(cnt+cnt);
-(gdb)step
+(gdb) step
 8       }
-(gdb)step
-main (argc=1, argv=0x7fffffffe3a8) at main3.c:15
+(gdb) step
+main (argc=1, argv=0xfffffffffb88) at main.c:15
 15        for(cnt = 0;cnt < DATANUM;cnt++){
-(gdb)step
+(gdb) step
 16          data[cnt] = getdata(cnt);
-(gdb)step
-getdata (cnt=0 '\000') at main3.c:6
-6       {
+(gdb) step
+getdata (cnt=254 '\376') at main.c:7
+7         return (int)cnt*(cnt+cnt);
+(gdb) step
+8       }
+(gdb) step
+main (argc=1, argv=0xfffffffffb88) at main.c:15
+15        for(cnt = 0;cnt < DATANUM;cnt++){
+(gdb) step
+16          data[cnt] = getdata(cnt);
+(gdb) step
+getdata (cnt=255 '\377') at main.c:7
+7         return (int)cnt*(cnt+cnt);
+(gdb) step
+8       }
+(gdb) step
+main (argc=1, argv=0xfffffffffb88) at main.c:15
+15        for(cnt = 0;cnt < DATANUM;cnt++){
+(gdb) step
+16          data[cnt] = getdata(cnt);
+(gdb) step
+getdata (cnt=0 '\000') at main.c:7
+7         return (int)cnt*(cnt+cnt);
 (gdb)
 ```
 The fact that cnt returns to 0 at 255 means that cnt cannot hold more than 256, so the counter variable may not be of the correct type.  
@@ -802,24 +917,24 @@ For help, type "help".
 Type "apropos word" to search for commands related to "word"...
 Reading symbols from testprog...
 (gdb) run
-Starting program: /home/root/debug/testprog
+Starting program: /root/sample_6-3/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
 Program received signal SIGSEGV, Segmentation fault.
-__memset_avx2_unaligned_erms () at ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:200
-200     ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S: No such file or directory.
+0x0000fffff7e9bfe0 in ?? () from /usr/lib/libc.so.6
 (gdb)
 ```
 Check backtrace as SIGSEGV occurs.
 ```
 (gdb) backtrace
-#0  __memset_avx2_unaligned_erms () at ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:200
-#1  0x00005555555551a2 in main (argc=1, argv=0x7fffffffe3a8) at main.c:9
-(gdb)
+#0  0x0000fffff7e9bfe0 in ?? () from /usr/lib/libc.so.6
+#1  0x0000aaaaaaaa0888 in main (argc=1, argv=0xfffffffffb88) at main.c:9
 ```
 Segmentation fault occurs at line 9 of the code, so the frame is switched.
 ```
 (gdb) frame 1
-#1  0x00005555555551a2 in main (argc=1, argv=0x7fffffffe3a8) at main.c:9
+#1  0x0000aaaaaaaa0888 in main (argc=1, argv=0xfffffffffb88) at main.c:9
 9         memset(buf,0x00,1024);
 (gdb)
 ```
@@ -833,14 +948,18 @@ Once the program is finished, set a breakpoint in the main function and a watchp
 ```
 (gdb) kill
 Kill the program being debugged? (y or n) y
-[Inferior 1 (process 47511) killed]
+[Inferior 1 (process 359649) killed]
 (gdb) break main
-Breakpoint 1 at 0x555555555169: file main.c, line 6.
+warning: could not convert 'main' from the host encoding (ANSI_X3.4-1968) to UTF-32.
+This normally should not happen, please file a bug report.
+Breakpoint 1 at 0xaaaaaaaa086c: file main.c, line 8.
 (gdb) run
-Starting program: /home/pokyuser/hello_apl/testprog
+Starting program: /root/sample_6-3/testprog
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
 
-Breakpoint 1, main (argc=21845, argv=0x0) at main.c:6
-6       {
+Breakpoint 1, main (argc=1, argv=0xfffffffffb88) at main.c:8
+8         buf = malloc(1<<31);
 (gdb) awatch buf
 Hardware access (read/write) watchpoint 2: buf
 (gdb)
@@ -852,8 +971,9 @@ Continuing.
 
 Hardware access (read/write) watchpoint 2: buf
 
-Value = 0x0
-main (argc=1, argv=0x7fffffffe3a8) at main.c:9
+Old value = 0x200000000 <error: Cannot access memory at address 0x200000000>
+New value = 0x0
+main (argc=1, argv=0xfffffffffb88) at main.c:9
 9         memset(buf,0x00,1024);
 (gdb) continue
 Continuing.
@@ -861,14 +981,13 @@ Continuing.
 Hardware access (read/write) watchpoint 2: buf
 
 Value = 0x0
-0x0000555555555190 in main (argc=1, argv=0x7fffffffe3a8) at main.c:9
+0x0000aaaaaaaa0884 in main (argc=1, argv=0xfffffffffb88) at main.c:9
 9         memset(buf,0x00,1024);
 (gdb) continue
 Continuing.
 
 Program received signal SIGSEGV, Segmentation fault.
-__memset_avx2_unaligned_erms () at ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:200
-200     ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S: No such file or directory.
+0x0000fffff7e9bfe0 in ?? () from /usr/lib/libc.so.6
 (gdb)
 ```
 Check the malloc function to confirm that malloc is specified to return NULL if memory cannot be allocated.

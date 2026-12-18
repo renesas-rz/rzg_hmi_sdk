@@ -3,10 +3,10 @@
 !!! abstract "Page Information"
     The information provided on this page has been verified using the following SDK versions and evaluation kits (EVKs):
 
-    - ***HMI SDK v3.4.0.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G3E EVK***
-    - ***HMI SDK v3.4.1.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, and RZ/G2UL EVK***
+    - ***HMI SDK v3.5.0.1 (Yocto 5.0.14 (scarthgap), kernel 6.12) using RZ/G3L EVK***
+    - ***HMI SDK v3.4.2.0 (Yocto 5.0.14 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, RZ/G2UL, and RZ/G3E EVKs***
 
-    Last updated: ***March 26, 2026***
+    Last updated: ***Dec. 18, 2026***
 
 This page describes how to boot Linux of the HMI SDK from a microSD card in QSPI boot mode.
 
@@ -23,19 +23,6 @@ And for information about how to create a bootable microSD card, see [Step 4: Cr
 
 ## 2. Set boot mode to QSPI boot mode
 
-=== "RZ/G3E"
-
-    To use QSPI boot mode, turn off the power of EVK, then set DIP switch SW_MODE as follows.
-
-    * SW_MODE (on Common Carrier Board II)
-
-        !!! content-wrapper no-indent table-no-sort table-no-hover ""
-            ![](images/smarc-carrier-board-II-SW_MODE_QSPI.png){ align=left .switch-icon }
-
-            |   SW_MODE[1]   |   SW_MODE[2]   |  SW_MODE[3]  |   SW_MODE[4]   |
-            |:--------------:|:--------------:|:------------:|:--------------:|
-            | OFF {: .red }  | OFF {: .red }  | OFF {: .red} | ON {: .green } |
-
 === "RZ/G2L, RZ/G2LC, RZ/G2UL"
 
     To use QSPI boot mode, turn off the power of EVK, then set the SW11 as follows.
@@ -49,20 +36,33 @@ And for information about how to create a bootable microSD card, see [Step 4: Cr
             |:--------------:|:--------------:|:------------:|:--------------:|
             | OFF {: .red }  | OFF {: .red }  | OFF {: .red} | ON {: .green } |
 
+=== "RZ/G3E, RZ/G3L"
+
+    To use QSPI boot mode, turn off the power of EVK, then set DIP switch SW_MODE as follows.
+
+    * SW_MODE (on Common Carrier Board II)
+
+        !!! content-wrapper no-indent table-no-sort table-no-hover ""
+            ![](images/smarc-carrier-board-II-SW_MODE_QSPI.png){ align=left .switch-icon }
+
+            |   SW_MODE[1]   |   SW_MODE[2]   |  SW_MODE[3]  |   SW_MODE[4]   |
+            |:--------------:|:--------------:|:------------:|:--------------:|
+            | OFF {: .red }  | OFF {: .red }  | OFF {: .red} | ON {: .green } |
+
 
 ## 3. Set bootable microSD card
-
-=== "RZ/G3E"
-
-    Insert the bootable microSD card into the card slot on RZ SMARC Carrier Board II.
-
-    ![](images/microSD-card_with_smarc-carrier-board-II.png)
 
 === "RZ/G2L, RZ/G2LC, RZ/G2UL"
 
     Insert the bootable microSD card into the card slot on RZ SMARC Carrier Board.
 
     ![](images/microSD-card_with_smarc-carrier-board.png)
+
+=== "RZ/G3E, RZ/G3L"
+
+    Insert the bootable microSD card into the card slot on RZ SMARC Carrier Board II.
+
+    ![](images/microSD-card_with_smarc-carrier-board-II.png)
 
 !!! warning "Notice"
 	Please note that the card slot is different from a card slot used for eSD boot.

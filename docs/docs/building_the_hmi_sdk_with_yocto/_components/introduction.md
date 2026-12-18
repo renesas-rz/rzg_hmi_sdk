@@ -10,6 +10,10 @@ To build Yocto Linux, the following equipment should be prepared.
     | Equipment | Details                                              |
     +===========+======================================================+
     | Linux PC  | Approximately the following free space is required.  |
+    |           | - **350 GB for RZ/G2L EVK**                          |
+    |           | - **350 GB for RZ/G2LC EVK**                         |
+    |           | - **130 GB for RZ/G2UL EVK**                         |
+    |           | - **350 GB for RZ/G3E EVK**                          |
     |           | - **350 GB for RZ/G3L EVK**                          |
     |           +------+-----------------------------------------------+
     |           | OS   | **Ubuntu 22.04 LTS, 64-bit version**          |

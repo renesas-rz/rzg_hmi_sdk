@@ -3,9 +3,10 @@
 !!! abstract "Page Information"
     The information provided on this page has been verified using the following SDK versions and evaluation kits (EVKs):
 
-    - ***HMI SDk v3.5.0.0 (Yocto 5.0.14 (scarthgap), kernal 6.12) using RZ/G3L***
+    - ***HMI SDk v3.5.0.1 (Yocto 5.0.14 (scarthgap), kernal 6.12) using RZ/G3L***
+    - ***HMI SDk v3.4.2.0 (Yocto 5.0.14 (scarthgap), kernal 6.1) using RZ/G2L, RZ/G2LC, and RZ/G3E***
 
-    Last updated: ***Sep 03, 2026***
+    Last updated: ***Dec. 18, 2026***
 
 [FlutterViz](https://flutterviz.com/) is easy to use interface with Flutter Drag and Drop UI builder to quickly kick-start your project. This open-source project aims to empower developers by providing a free and extensible visual Flutter UI builder. For more information about FlutterViz, see the [FlutterViz GitHub repository](https://github.com/iqonic-design/flutter_viz).  
 
@@ -652,18 +653,25 @@ Here, modify the dependencies, assets, and fonts sections of the `pubspec.yaml` 
     cp libapp.so my_release/usr/share/flutter/flutter-samples-app/3.38.3/release/lib
     ```
     { .dollar }
+    
+    Please copy the Flutter image files:
+
+    ```bash
+    cp -r images/ my_release/usr/share/flutter/flutter-samples-app/3.38.3/release/data/flutter_assets
+    ```
+    { .dollar }
 
     Create a symbolic link to the ICU data file:
 
     ```bash
-    ln -sfr my_release/usr/share/flutter/3.38.3/release/data/icudtl.dat my_release/usr/share/flutter/flutter-samples-app/3.38.3/release/data/icudtl.dat
+    ln -sfr <path-to>/sysroots/cortexa55-poky-linux/usr/share/flutter/3.38.3/release/data/icudtl.dat my_release/usr/share/flutter/flutter-samples-app/3.38.3/release/data/icudtl.dat
     ```
     { .dollar }
 
     Create a symbolic link to the Flutter engine library:
 
     ```bash
-    ln -sfr my_release/usr/share/flutter/3.38.3/release/lib/libflutter_engine.so my_release/usr/share/flutter/flutter-samples-app/3.38.3/release/lib/libflutter_engine.so
+    ln -sfr <path-to>/sysroots/cortexa55-poky-linux/my_release/usr/share/flutter/3.38.3/release/lib/libflutter_engine.so my_release/usr/share/flutter/flutter-samples-app/3.38.3/release/lib/libflutter_engine.so
     ```
     { .dollar }
 

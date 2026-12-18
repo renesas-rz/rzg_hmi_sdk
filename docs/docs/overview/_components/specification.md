@@ -2,12 +2,25 @@
 
 RZ/G HMI SDK includes the following software modules:
 
-* RZ/G3L Board Support Package Version 1.0.0
-* RZ MPU Graphics Library v5.1.3.2
-* RZ MPU Video Codec Library v5.1.5.0
+=== "RZ/G2L"
+    * RZ MPU Verified Linux Package Version 4.0.2
+    * RZ MPU Graphics Library v4.1.3.2
+    * RZ MPU Video Codec Library v4.1.3.2
+
+=== "RZ/G2LC"
+    * RZ MPU Verified Linux Package Version 4.0.2
+    * RZ MPU Graphics Library v4.1.3.2
+
+=== "RZ/G2UL"
+    * RZ MPU Verified Linux Package Version 4.0.2
+
+=== "RZ/G3E"
+    * RZ MPU Verified Linux Package Version 4.0.2
+    * RZ MPU Graphics Library v4.2.1.0
+    * RZ MPU Video Codec Library v4.4.1.0
 
 !!! note
-    Please refer to [Renesas RZ Linux BSP Plus](https://renesas-rz.github.io/rz_linux_bsp_plus/){: target="_blank" } for more details on the software modules.
+    Please refer to [RZ MPU Verified Linux Package](https://www.renesas.com/en/software-tool/rz-mpu-verified-linux-package-61-cip) for more details on the software modules.
 
 ### Component Information
 
@@ -17,8 +30,8 @@ For detailed component information, please refer to the table below:
 
     | Components        | Version                          | Details |
     |-------------------|----------------------------------|---------|
-    | Linux Kernel      | kernel-6.12.46-cip8              | SLTS (Super Long Term Support) kernel |
-    | Yocto             | 5.0.9 (scarthgap)                | Distribution for embedded Linux |
+    | Linux Kernel      | kernel-6.1.157-cip48             | SLTS (Super Long Term Support) kernel |
+    | Yocto             | 5.0.14 (scarthgap)               | Distribution for embedded Linux |
     | GCC               | 13.4.0                           | Compiler |
     | glibc             | 2.39                             | |
     | busybox           | 1.36.1                           | |

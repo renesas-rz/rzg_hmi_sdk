@@ -15,7 +15,7 @@ Please refer to the source code itself or license files included in the release 
 
 !!! content-wrapper no-indent table-minify ""
 
-    {{ read_csv('docs/overview/_tables/hmi-sdk-v3.5.0.0-licenses.csv') }}
+    {{ read_csv('docs/overview/_tables/hmi-sdk-v3.4.2.0-licenses.csv') }}
 
 The HMI SDK includes a sample movie that is a part of a movie 'Big Buck Bunny'.
 The sample movie in 1080p 30fps was created from the first 30 seconds of the movie (see also [README](https://github.com/renesas-rz/media/blob/main/Big_Buck_Bunny/README.md){: target=_blank }).

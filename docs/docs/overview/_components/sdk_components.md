@@ -35,12 +35,10 @@ The contents of the packages are as follows:
     +---------------------------------------------------------------+-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
     | Packages                                                      | Content File                                              | Details                                                                                               |
     +===============================================================+===========================================================+=======================================================================================================+
-    |**HMI SDK Package**                                            | *image-file\_<`dev`\>\_hmi-sdk\_<`version`\>.zip*         | Bootable SD card images in WIC format for eSD boot with MIPI-DSI display support                      |
+    |**HMI SDK Package**                                            | *image-file\_<`dev`\>\_hmi-sdk\_<`version`\>.zip*         | Bootable SD card images in WIC format for eSD boot                                                    |
     | *- eSD Boot Image & Toolchain Installer*                      +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
-    |                                                               | *image-file\_<`dev`\>\_hmi-sdk\_lvds\_<`version`\>.zip*   | Bootable SD card images in WIC format for eSD boot with LVDS display support                          |
-    | *(RTK0EF0195F03501SJ\_<`dev`\>)*                              +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
     |                                                               | *licenses\_<`dev`\>\_hmi-sdk\_<`version`\>.zip*           | License files for open-source software used in HMI SDK                                                |
-    |                                                               +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
+    | *(RTK0EF0195F03420SJ\_<`dev`\>)*                              +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
     |                                                               | *README.txt*                                              | README with package details                                                                           |
     |                                                               +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
     |                                                               | *toolchain-installer\_<`dev`\>\_hmi-sdk\_<`version`\>.zip*| Cross-toolchain installer for building sample applications                                            |
@@ -48,7 +46,7 @@ The contents of the packages are as follows:
     |**HMI SDK Yocto Build Package**                                | *licenses\_<`dev`\>\_hmi-sdk_<`version`\>.zip*            | License files for open-source components used in HMI SDK                                              |
     | *- Yocto Recipes & Pre-built Binary for QSPI Boot*            +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
     |                                                               | *pre-built-binary\_<`dev`\>\_hmi-sdk\_<`version`\>.zip*   | Pre-built binaries (bootloader, Linux kernel, root filesystem, flash writer) for SPI boot mode        |
-    | *(RTK0EF0195F03501SJ\_<`dev`\>\_yocto-and-pre-built-image)*   +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
+    | *(RTK0EF0195F03420SJ\_<`dev`\>\_yocto-and-pre-built-image)*   +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
     |                                                               | *README.txt*                                              | README with package details                                                                           |
     |                                                               +-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------+
     |                                                               | *yocto_recipe\_<`dev`\>\_hmi-sdk\_<`version`\>.tar.gz*    | Yocto meta layers for building HMI SDK                                                                |
@@ -56,9 +54,12 @@ The contents of the packages are as follows:
     !!! success "Tip"   
         <`dev`\> in the table represents a device name of one of the following devices: 
 
-        * *rzg3l* 
+        * *rzg2l* 
+        * *rzg2lc* 
+        * *rzg2ul* 
+        * *rzg3e* 
 
-        <`version`\> in the table represents a version name. Replace it with *v3.5.0.1*.  
+        <`version`\> in the table represents a version name. Replace it with *v3.4.2.0*.  
         The angle brackets `<` and `>` should not be included when you enter the text.
 
 
@@ -71,10 +72,13 @@ The contents of the source code are as follows:
     +===============================================================+===========================================================+===============================================================================================+
     |**Source Code**                                                | *licenses\_<`dev`\>\_hmi-sdk\_<`version`\>.zip*           | License files for open-source components used in HMI SDK                                      |
     | *- Supplementary for HMI SDK Yocto Build Package*             +-----------------------------------------------------------+-----------------------------------------------------------------------------------------------+
-    |                                                               | *oss-souce-code-pkg\_<`dev`\>\_hmi-sdk\_<`version`\>.7z*  | Source code package of open-source components for building HMI SDK                            |
-    | *(RTK0EF0195F03501SJ\_linux-src)*                             +-----------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+    |                                                               | *oss-source-code-pkg\_<`dev`\>\_hmi-sdk\_<`version`\>.7z* | Source code package of open-source components for building HMI SDK                            |
+    | *(RTK0EF0195F03420SJ\_<`dev`\>\_linux-src)*                   +-----------------------------------------------------------+-----------------------------------------------------------------------------------------------+
     |                                                               | *README.txt*                                              | README with package details                                                                   |
     +---------------------------------------------------------------+-----------------------------------------------------------+-----------------------------------------------------------------------------------------------+
+    !!! success "Tip"   
+        The source code for the RZ/G2LC EVK is not available.
+        However, you can use the source code for the RZ/G2L EVK to build the HMI SDK for the RZ/G2LC.
 
 
 ### HMI Application Contents
@@ -90,15 +94,15 @@ Follow the instructions under [Demo Applications](../hmi_applications/#demo-appl
 
 !!! content-wrapper no-indent table-no-sort table-no-hover ""
 
-    +--------------+----------------------------------------+-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
-    | Type         | Demo Applications                      | Target Device                     | Source Code URL                                                                                                                    |
-    +==============+========================================+===================================+====================================================================================================================================+
-    | LVGL         | LVGL Home Panel Demo                   | RZ/G3L                            | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_home_panel_demo){: target=_blank }       |
-    +--------------+----------------------------------------+-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
-    | Chromium     | Chromium Home Panel Demo               | RZ/G3L                            | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/chromium/home_panel_demo){: target=_blank }        |
-    +--------------+----------------------------------------+-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
-    | Flutter      | Flutter Samples                        | RZ/G3L                            | [Link to GitHub](https://github.com/flutter/samples){: target=_blank }                                                             |
-    +--------------+----------------------------------------+-----------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
+    +--------------+----------------------------------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
+    | Type         | Demo Applications                      | Target Device                             | Source Code URL                                                                                                                    |
+    +==============+========================================+===========================================+====================================================================================================================================+
+    | LVGL         | LVGL Home Panel Demo                   | RZ/G2L, RZ/G2LC, RZ/G2UL, RZ/G3E          | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_home_panel_demo){: target=_blank }       |
+    +--------------+----------------------------------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
+    | Chromium     | Chromium Home Panel Demo               | RZ/G2L, RZ/G2LC, RZ/G3E                   | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/chromium/home_panel_demo){: target=_blank }        |
+    +--------------+----------------------------------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
+    | Flutter      | Flutter Samples                        | RZ/G2L, RZ/G2LC, RZ/G3E                   | [Link to GitHub](https://github.com/flutter/samples){: target=_blank }                                                             |
+    +--------------+----------------------------------------+-------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------+
 
 
 **HMI Sample Applications**
@@ -107,13 +111,13 @@ The sample applications are not pre-built and require additional building and de
 
 !!! content-wrapper no-indent table-no-sort table-no-hover ""
 
-    +--------------+------------------------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
-    | Type         | Sample Applications                      | Target Device                           | Source Code URL                                                                                                                     |
-    +==============+==========================================+=========================================+=====================================================================================================================================+
-    |              |  LVGL Sample Program for Image Display   | RZ/G3L                                  | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_img_disp){: target=_blank }        |
-    |              +------------------------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
-    | LVGL         |  LVGL Sample Program for Audio Playback  | RZ/G3L                                  | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_audio_playback){: target=_blank }  |
-    |              +------------------------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
-    |              |  LVGL Sample Program for Video Playback  | RZ/G3L                                  | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_video_playback){: target=_blank }  |
-    +--------------+------------------------------------------+-----------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
+    +--------------+-----------------------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
+    | Type         | Sample Applications                     | Target Device                            | Source Code URL                                                                                                                     |
+    +==============+=========================================+==========================================+=====================================================================================================================================+
+    |              | LVGL Sample Program for Image Display   | RZ/G2L, RZ/G2LC, RZ/G2UL, RZ/G3E         | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_img_disp){: target=_blank }        |
+    |              +-----------------------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
+    | LVGL         | LVGL Sample Program for Audio Playback  | RZ/G2L, RZ/G2LC, RZ/G3E                  | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_audio_playback){: target=_blank }  |
+    |              +-----------------------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
+    |              | LVGL Sample Program for Video Playback  | RZ/G2L, RZ/G3E                           | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_video_playback){: target=_blank }  |
+    +--------------+-----------------------------------------+------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+
 

@@ -31,6 +31,11 @@ HMI SDK provides the following packages:
 The packages are designed for specific board models, while the source code is universal and can be used across all boards.
 
 
+
+{% include "./_components/rz-g2l-evk.md" %}  
+{% include "./_components/rz-g2lc-evk.md" %}  
+{% include "./_components/rz-g2ul-evk.md" %}  
+{% include "./_components/rz-g3e-evk.md" %}
 {% include "./_components/rz-g3l-evk.md" %}
 
 

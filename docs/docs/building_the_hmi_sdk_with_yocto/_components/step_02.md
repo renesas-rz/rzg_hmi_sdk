@@ -31,6 +31,42 @@
 
     Please set the following environment variables.
 
+    === "RZ/G2L"
+        ```bash
+        export WORK=<A directory path for building>
+        export PLATFORM=rzg2l
+        export BOARD=smarc-rzg2l
+        export SDK_PKG_DIR=<A directory path for the HMI SDK Yocto Build Package>
+        ```
+        {: .dollar }
+
+    === "RZ/G2LC"
+        ```bash
+        export WORK=<A directory path for building>
+        export PLATFORM=rzg2lc
+        export BOARD=smarc-rzg2lc
+        export SDK_PKG_DIR=<A directory path for the HMI SDK Yocto Build Package>
+        ```
+        {: .dollar }
+
+    === "RZ/G2UL"
+        ```bash
+        export WORK=<A directory path for building>
+        export PLATFORM=rzg2ul
+        export BOARD=smarc-rzg2ul
+        export SDK_PKG_DIR=<A directory path for the HMI SDK Yocto Build Package>
+        ```
+        {: .dollar }
+
+    === "RZ/G3E"
+        ```bash
+        export WORK=<A directory path for building>
+        export PLATFORM=rzg3e
+        export BOARD=smarc-rzg3e
+        export SDK_PKG_DIR=<A directory path for the HMI SDK Yocto Build Package>
+        ```
+        {: .dollar }
+
     === "RZ/G3L"
         ```bash
         export WORK=<A directory path for building>
@@ -41,7 +77,7 @@
         {: .dollar }
 
     !!! success "Tip"
-        The `#!bash SDK_PKG_DIR` should point to the directory where you have downloaded your HMI SDK Yocto Build Packages, including `#!bash RTK0EF0195F*SJ_${PLATFORM}_yocto-and-pre-built-image.zip` and `#!bash RTK0EF0195F*SJ_linux-src.zip`.
+        Set `#!bash SDK_PKG_DIR` to the directory where you downloaded the **HMI SDK Yocto Build Package** and, optionally, the **HMI SDK Source Code**.
 
 4.  Extract the Yocto recipe package.
 
@@ -62,26 +98,105 @@
 
     Extract the Yocto recipe package.
 
-    === "RZ/G3L"
-        ```bash
-        cd ${WORK}
-        tar xf ${SDK_PKG_DIR}/RTK0EF0195F*SJ_${PLATFORM}_yocto-and-pre-built-image/yocto_recipe_rzg3l_hmi-sdk_v*.tar.gz --strip-components=1
-        ```
-        {: .dollar }
+    ```bash
+    cd ${WORK}
+    tar xf ${SDK_PKG_DIR}/RTK0EF0195F*SJ_${PLATFORM}_yocto-and-pre-built-image/yocto_recipe_${PLATFORM}_hmi-sdk_v*.tar.gz --strip-components=1
+    ```
+    {: .dollar }
 
 5.  Initialize the build environment.
 
     Run the given environment setup script with the command shown below.
 
-    ```bash
-    cd ${WORK}
-    TEMPLATECONF=${PWD}/meta-renesas/meta-rz-distro/conf/templates/vlp-v5-conf/ source poky/oe-init-build-env build
-    ```
-    {: .dollar }
+    === "RZ/G2L"
+        ```bash
+        cd ${WORK}
+        TEMPLATECONF=${PWD}/meta-renesas/meta-rz-distro/conf/templates/vlp-v4-conf/ source poky/oe-init-build-env build
+        ```
+        {: .dollar }
+
+    === "RZ/G2LC"
+        ```bash
+        cd ${WORK}
+        TEMPLATECONF=${PWD}/meta-renesas/meta-rz-distro/conf/templates/vlp-v4-conf/ source poky/oe-init-build-env build
+        ```
+        {: .dollar }
+
+    === "RZ/G2UL"
+        ```bash
+        cd ${WORK}
+        TEMPLATECONF=${PWD}/meta-renesas/meta-rz-distro/conf/templates/vlp-v4-conf/ source poky/oe-init-build-env build
+        ```
+        {: .dollar }
+
+    === "RZ/G3E"
+        ```bash
+        cd ${WORK}
+        TEMPLATECONF=${PWD}/meta-renesas/meta-rz-distro/conf/templates/vlp-v4-conf/ source poky/oe-init-build-env build
+        ```
+        {: .dollar }
+
+    === "RZ/G3L"
+        ```bash
+        cd ${WORK}
+        TEMPLATECONF=${PWD}/meta-renesas/meta-rz-distro/conf/templates/vlp-v5-conf/ source poky/oe-init-build-env build
+        ```
+        {: .dollar }
 
 6.  Add layers.
 
     Add necessary Yocto `#!bash meta-layers` using the following commands.
+
+    === "RZ/G2L"
+        ```bash
+        cd ${WORK}/build
+        bitbake-layers add-layer ../meta-rz-features/meta-rz-graphics
+        bitbake-layers add-layer ../meta-rz-features/meta-rz-codecs
+        bitbake-layers add-layer ../meta-clang
+        bitbake-layers add-layer ../meta-lts-mixins
+        bitbake-layers add-layer ../meta-browser/meta-chromium
+        bitbake-layers add-layer ../meta-rz-browser
+        bitbake-layers add-layer ../meta-flutter
+        bitbake-layers add-layer ../meta-flutter/meta-flutter-apps
+        bitbake-layers add-layer ../meta-rz-demos
+        ```
+        {: .dollar }
+
+    === "RZ/G2LC"
+        ```bash
+        cd ${WORK}/build
+        bitbake-layers add-layer ../meta-rz-features/meta-rz-graphics
+        bitbake-layers add-layer ../meta-clang
+        bitbake-layers add-layer ../meta-lts-mixins
+        bitbake-layers add-layer ../meta-browser/meta-chromium
+        bitbake-layers add-layer ../meta-rz-browser
+        bitbake-layers add-layer ../meta-flutter
+        bitbake-layers add-layer ../meta-flutter/meta-flutter-apps
+        bitbake-layers add-layer ../meta-rz-demos
+        ```
+        {: .dollar }
+
+    === "RZ/G2UL"
+        ```bash
+        cd ${WORK}/build
+        bitbake-layers add-layer ../meta-rz-demos
+        ```
+        {: .dollar }
+
+    === "RZ/G3E"
+        ```bash
+        cd ${WORK}/build
+        bitbake-layers add-layer ../meta-rz-features/meta-rz-graphics
+        bitbake-layers add-layer ../meta-rz-features/meta-rz-codecs
+        bitbake-layers add-layer ../meta-clang
+        bitbake-layers add-layer ../meta-lts-mixins
+        bitbake-layers add-layer ../meta-browser/meta-chromium
+        bitbake-layers add-layer ../meta-rz-browser
+        bitbake-layers add-layer ../meta-flutter
+        bitbake-layers add-layer ../meta-flutter/meta-flutter-apps
+        bitbake-layers add-layer ../meta-rz-demos
+        ```
+        {: .dollar }
 
     === "RZ/G3L"
         ```bash
@@ -115,6 +230,46 @@
 
     Decompress the downloaded **Source Code** and set it up in the build environment.
 
+    === "RZ/G2L"
+        ```bash
+        cd ${SDK_PKG_DIR}
+        unzip RTK0EF0195F*SJ_${PLATFORM}_linux-src.zip
+        cd ${SDK_PKG_DIR}/RTK0EF0195F*SJ_${PLATFORM}_linux-src/
+        7z x oss-source-code-pkg_${PLATFORM}_hmi-sdk_v*.7z
+        mv downloads/ ${WORK}/build/
+        ```
+        {: .dollar }
+
+    === "RZ/G2LC"
+        ```bash
+        cd ${SDK_PKG_DIR}
+        unzip RTK0EF0195F*SJ_rzg2l_linux-src.zip
+        cd ${SDK_PKG_DIR}/RTK0EF0195F*SJ_rzg2l_linux-src/
+        7z x oss-source-code-pkg_rzg2l_hmi-sdk_v*.7z
+        mv downloads/ ${WORK}/build/
+        ```
+        {: .dollar }
+
+    === "RZ/G2UL"
+        ```bash
+        cd ${SDK_PKG_DIR}
+        unzip RTK0EF0195F*SJ_${PLATFORM}_linux-src.zip
+        cd ${SDK_PKG_DIR}/RTK0EF0195F*SJ_${PLATFORM}_linux-src/
+        7z x oss-source-code-pkg_${PLATFORM}_hmi-sdk_v*.7z
+        mv downloads/ ${WORK}/build/
+        ```
+        {: .dollar }
+
+    === "RZ/G3E"
+        ```bash
+        cd ${SDK_PKG_DIR}
+        unzip RTK0EF0195F*SJ_${PLATFORM}_linux-src.zip
+        cd ${SDK_PKG_DIR}/RTK0EF0195F*SJ_${PLATFORM}_linux-src/
+        7z x oss-source-code-pkg_${PLATFORM}_hmi-sdk_v*.7z
+        mv downloads/ ${WORK}/build/
+        ```
+        {: .dollar }
+
     === "RZ/G3L"
         ```bash
         cd ${SDK_PKG_DIR}
@@ -129,6 +284,40 @@
 
     Add `#!bash IMAGE_INSTALL_append` and other settings to `#!bash local.conf` using the command shown below.
 
+    === "RZ/G2L"
+        ```bash
+        cd ${WORK}/build
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-lvgl-demo packagegroup-benchmark-tools packagegroup-rzg-hmi-sdk-demo \"' "conf/local.conf"
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-rz-browser packagegroup-rz-browser-cjk-fonts \"' "conf/local.conf"
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-flutter-demo packagegroup-flutter-sdk-toolchain \"' "conf/local.conf"
+        ```
+        {: .dollar }
+
+    === "RZ/G2LC"
+        ```bash
+        cd ${WORK}/build
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-lvgl-demo packagegroup-benchmark-tools packagegroup-rzg-hmi-sdk-demo \"' "conf/local.conf"
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-rz-browser packagegroup-rz-browser-cjk-fonts \"' "conf/local.conf"
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-flutter-demo packagegroup-flutter-sdk-toolchain \"' "conf/local.conf"
+        ```
+        {: .dollar }
+
+    === "RZ/G2UL"
+        ```bash
+        cd ${WORK}/build
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-lvgl-demo packagegroup-benchmark-tools packagegroup-rzg-hmi-sdk-demo \"' "conf/local.conf"
+        ```
+        {: .dollar }
+
+    === "RZ/G3E"
+        ```bash
+        cd ${WORK}/build
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-lvgl-demo packagegroup-benchmark-tools packagegroup-rzg-hmi-sdk-demo \"' "conf/local.conf"
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-rz-browser packagegroup-rz-browser-cjk-fonts \"' "conf/local.conf"
+        sed -i '$aIMAGE_INSTALL:append = \" packagegroup-flutter-demo packagegroup-flutter-sdk-toolchain \"' "conf/local.conf"
+        ```
+        {: .dollar }
+
     === "RZ/G3L"
         ```bash
         cd ${WORK}/build
@@ -141,6 +330,34 @@
 9.  Build images.
 
     Run the `#!bash bitbake` command to build the images.
+
+    === "RZ/G2L"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-weston
+        ```
+        {: .dollar }
+
+    === "RZ/G2LC"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-weston
+        ```
+        {: .dollar }
+
+    === "RZ/G2UL"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-minimal
+        ```
+        {: .dollar }
+
+    === "RZ/G3E"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-weston
+        ```
+        {: .dollar }
 
     === "RZ/G3L"
         !!! success "Tip"
@@ -165,6 +382,34 @@
 10. Create the SDK toolchain.
 
     If you want to further deploy sample or your customized applications, building the `toolchain` is also required. Create the SDK toolchain using the following command.
+
+    === "RZ/G2L"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-weston -c populate_sdk
+        ```
+        {: .dollar }
+
+    === "RZ/G2LC"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-weston -c populate_sdk
+        ```
+        {: .dollar }
+
+    === "RZ/G2UL"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-minimal -c populate_sdk
+        ```
+        {: .dollar }
+
+    === "RZ/G3E"
+        ```bash
+        cd ${WORK}/build
+        MACHINE=${BOARD} bitbake core-image-weston -c populate_sdk
+        ```
+        {: .dollar }
 
     === "RZ/G3L"
         ```bash

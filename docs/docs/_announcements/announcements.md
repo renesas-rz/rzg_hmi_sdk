@@ -1,1 +1,1 @@
-**Announcement!** RZ/G HMI SDK v3.5.0.1 is available.
+**Announcement!** RZ/G HMI SDK v3.4.2.0 is available.

@@ -3,10 +3,10 @@
 !!! abstract "Page Information"
     The information provided on this page has been verified using the following SDK versions and evaluation kits (EVKs):
 
-    - ***HMI SDK v3.4.0.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G3E EVK***
-    - ***HMI SDK v3.4.1.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, and RZ/G2UL EVK***
+    - ***HMI SDK v3.5.0.1 (Yocto 5.0.14 (scarthgap), kernel 6.12) using RZ/G3L EVK***
+    - ***HMI SDK v3.4.2.0 (Yocto 5.0.14 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, RZ/G2UL EVK, and RZ/G3E EVKs***
 
-    Last updated: ***March 26, 2026***
+    Last updated: ***Dec. 18, 2026***
 
 When you use QSPI boot mode or eMMC boot mode, you should update firmware (bootloaders).
 This page describes how to write flash writer and bootloaders.
@@ -29,26 +29,13 @@ And for information about how to use eMMC boot, refer to the following documents
 
 * [RZ/G2L, RZ/G2LC and RZ/G2UL-EVKIT Linux Start-up Guide](https://www.renesas.com/en/document/gde/smarc-evk-rzg2l-rzg2lc-rzg2ul-linux-start-guide-rev101-0)
 * [RZ/G3E-EVKIT Linux Start-up Guide](https://www.renesas.com/en/document/swo/rzg3e-board-support-package-v100-rtk0ef0045z0040azj-v100zip)
+* [RZ/G3L-EVKIT Linux Start-up Guide](https://www.renesas.com/ja/document/mat/rzg3l-smarc-module-board-evaluation-board-manual)
 
 !!! success "Tip"
     The console output examples provided in this document are for reference only and may vary depending on the device and software version used.
 
 
 ## 1. Set boot mode to SCIF download mode
-
-=== "RZ/G3E"
-
-    Turn off the power of EVK, then set DIP switch SW_MODE as follows.
-
-    * SW_MODE (on Common Carrier Board II)
-
-        !!! content-wrapper no-indent table-no-sort table-no-hover ""
-
-            ![](images/smarc-carrier-board-II-SW_MODE_SCIF.png){ align=left .switch-icon }
-
-            |   SW_MODE[1]   |   SW_MODE[2]   |  SW_MODE[3]  |   SW_MODE[4]   |
-            |:--------------:|:--------------:|:------------:|:--------------:|
-            | OFF {: .red }  | ON {: .green } | OFF {: .red} | ON {: .green } |
 
 === "RZ/G2L, RZ/G2LC, RZ/G2UL"
 
@@ -60,6 +47,20 @@ And for information about how to use eMMC boot, refer to the following documents
             ![](images/smarc-carrier-board-SW11_SCIF.png){ align=left .switch-icon }
 
             |     SW11-1     |     SW11-2     |    SW11-3    |     SW11-4     |
+            |:--------------:|:--------------:|:------------:|:--------------:|
+            | OFF {: .red }  | ON {: .green } | OFF {: .red} | ON {: .green } |
+
+=== "RZ/G3E, RZ/G3L"
+
+    Turn off the power of EVK, then set DIP switch SW_MODE as follows.
+
+    * SW_MODE (on Common Carrier Board II)
+
+        !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+            ![](images/smarc-carrier-board-II-SW_MODE_SCIF.png){ align=left .switch-icon }
+
+            |   SW_MODE[1]   |   SW_MODE[2]   |  SW_MODE[3]  |   SW_MODE[4]   |
             |:--------------:|:--------------:|:------------:|:--------------:|
             | OFF {: .red }  | ON {: .green } | OFF {: .red} | ON {: .green } |
 
@@ -80,20 +81,6 @@ The flash writer and the bootloaders are stored in the pre-built binaries packag
 See [file contents](../..//overview/#file-contents).
 
 Unzip the pre-built binaries package to pick up flash write and bootloaders as follows:
-
-=== "RZ/G3E"
-
-	```bash
-	unzip pre-built-binary_rzg3e_hmi-sdk_v*.zip
-	```
-	{: .dollar }
-
-	* Flash writer
-		* `Flash_Writer_SCIF_RZG3E_EVK_LPDDR4X.mot`
-
-	* Bootloaders
-		* `bl2_bp_spi-smarc-rzg3e.srec`
-		* `fip-smarc-rzg3e.srec`
 
 === "RZ/G2L"
 
@@ -136,6 +123,34 @@ Unzip the pre-built binaries package to pick up flash write and bootloaders as f
 	* Bootloaders
 		* `bl2_bp_spi-smarc-rzg2ul.srec`
 		* `fip-smarc-rzg2ul.srec`
+
+=== "RZ/G3E"
+
+	```bash
+	unzip pre-built-binary_rzg3e_hmi-sdk_v*.zip
+	```
+	{: .dollar }
+
+	* Flash writer
+		* `Flash_Writer_SCIF_RZG3E_EVK_LPDDR4X.mot`
+
+	* Bootloaders
+		* `bl2_bp_spi-smarc-rzg3e.srec`
+		* `fip-smarc-rzg3e.srec`
+
+=== "RZ/G3L"
+
+	```bash
+	unzip pre-built-binary_rzg3l_hmi-sdk_v*.zip
+	```
+	{: .dollar }
+
+	* Flash writer
+		* `Flash_Writer_SCIF_RZG3L_EVK_LPDDR4X.mot`
+
+	* Bootloaders
+		* `bl2_bp_spi-smarc-rzg3l.srec`
+		* `fip-smarc-rzg3l.srec`
 
 ## 4. Download flash writer to RAM
 
@@ -194,14 +209,29 @@ XLS2
 This command receives binary data from the serial port and writes the data to a specified address of the Flash ROM with information where the data should be loaded on the address of the main memory. 
 Set the following addresses respectively.
 
+=== "RZ/G2L"
+
+    * Address to load to RAM: H'11E00
+    * Address to save to ROM: H'00000
+
+=== "RZ/G2LC"
+
+    * Address to load to RAM: H'11E00
+    * Address to save to ROM: H'00000
+
+=== "RZ/G2UL"
+
+    * Address to load to RAM: H'11E00
+    * Address to save to ROM: H'00000
+
 === "RZ/G3E"
 
     * Address to load to RAM: H'8003600
     * Address to save to ROM: H'00000
 
-=== "RZ/G2L, RZ/G2LC, RZ/G2UL"
+=== "RZ/G3L"
 
-    * Address to load to RAM: H'11E00
+    * Address to load to RAM: H'21E00
     * Address to save to ROM: H'00000
 
 For example:
@@ -235,7 +265,7 @@ SPI Data Clear(H'FF) Check :H'00000000-0000FFFF Erasing..Erase Completed
 SAVE SPI-FLASH.......
 ======= Qspi  Save Information  =================
  SpiFlashMemory Stat Address : H'00000000
- SpiFlashMemory End Address  : H'0000CA38
+ SpiFlashMemory End Address  : H'0001E80F
 ===========================================================
 
 >
@@ -251,15 +281,30 @@ XLS2
 
 Set the following addresses respectively for the fip file.
 
+=== "RZ/G2L"
+
+    * Address to load to RAM: H'00000
+    * Address to save to ROM: H'20000
+
+=== "RZ/G2LC"
+
+    * Address to load to RAM: H'00000
+    * Address to save to ROM: H'20000
+
+=== "RZ/G2UL"
+
+    * Address to load to RAM: H'00000
+    * Address to save to ROM: H'20000
+
 === "RZ/G3E"
 
     * Address to load to RAM: H'00000
     * Address to save to ROM: H'60000
 
-=== "RZ/G2L, RZ/G2LC, RZ/G2UL"
+=== "RZ/G3L"
 
     * Address to load to RAM: H'00000
-    * Address to save to ROM: H'20000
+    * Address to save to ROM: H'60000
 
 For example:
 ```
@@ -291,8 +336,8 @@ After writing the data is completed, the following messages like below are shown
 SPI Data Clear(H'FF) Check :H'00010000-000DFFFF Erasing..............Erase Completed 
 SAVE SPI-FLASH.......
 ======= Qspi  Save Information  =================
- SpiFlashMemory Stat Address : H'0001D200
- SpiFlashMemory End Address  : H'000DD9EF
+ SpiFlashMemory Stat Address : H'00060000
+ SpiFlashMemory End Address  : H'0014FA96
 ===========================================================
 
 >

@@ -3,10 +3,10 @@
 !!! abstract "Page Information"
     The information provided on this page has been verified using the following SDK versions and evaluation kits (EVKs):
 
-    - ***HMI SDK v3.4.0.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G3E EVK***
-    - ***HMI SDK v3.4.1.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G2L and RZ/G2LC EVK***
+    - ***HMI SDK v3.5.0.1 (Yocto 5.0.14 (scarthgap), kernel 6.12) using RZ/G3L EVK***
+    - ***HMI SDK v3.4.2.0 (Yocto 5.0.14 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, and RZ/G3E EVKs***
 
-    Last updated: ***April 13, 2026***
+    Last updated: ***Dec. 18, 2026***
 
 [Plasmic](https://www.plasmic.app/) is an open-source visual editing and content platform for building websites and apps. Integrate with existing codebases. Ship incredibly fast. For more information about Plasmic, see the [Plasmic GitHub Repository](https://github.com/plasmicapp/plasmic).  
 
@@ -34,10 +34,7 @@ This guide describes how to use Plasmic, a web-based visual UI builder, to devel
 Open [Plasmic](https://www.plasmic.app/) and click *Get started free* or *Sign Up* to create an account, then follow the on-screen instructions.  
 ![](images/plasmic/plasmic_01.png){: width="60%"}  
 
-After logging in, create a *New organization*, then create a *New project*.  
-![](images/plasmic/plasmic_02.png){: width="60%"}  
-![](images/plasmic/plasmic_03.png){: width="60%"}   
-
+create a *New project*.  
 Select the template to use. This guide uses the *App starter* template.  
 ![](images/plasmic/plasmic_04.png){: width="60%"}  
 
@@ -72,8 +69,14 @@ In this sample application, 3 pages will be created:
     ![](images/plasmic/plasmic_08.png){: width="60%"}  
 
     #### JPG page  
+    Click the button in the red box.  
+    ![](images/plasmic/plasmic_22.png){: width="60%"}  
+    
     Click the *+* button shown in the red box to create a new page, then rename it to ***JPG***.  
     ![](images/plasmic/plasmic_09.png){: width="60%"}  
+
+    Click “Empty Page” to create a new page.  
+    ![](images/plasmic/plasmic_21.png){: width="60%"}  
 
     Please refer to the image below to design your JPG page layout.  
     ![](images/plasmic/plasmic_10.png){: width="60%"}  
@@ -161,6 +164,12 @@ In this sample application, 3 pages will be created:
     wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
     ```
     { .dollar }
+    
+    Apply the path for the installed tool using the following command.
+    ```bash
+    source ~/.bashrc
+    ```
+    { .dollar }
 
     Node.js version 22.17.0 or later is required. Use nvm to install and switch to the appropriate Node.js version.  
     Install Node.js (v22.17.0) using the following command.  
@@ -190,8 +199,8 @@ In this sample application, 3 pages will be created:
 1. Create React App.
 
     ```bash
-    npx create-react-app Plasmic_sample_app
-    cd Plasmic_sample_app
+    npx create-react-app plasmic_sample_app
+    cd plasmic_sample_app
     ```
     { .dollar }  
 
@@ -203,6 +212,7 @@ In this sample application, 3 pages will be created:
     ```
     { .dollar }   
 
+    Enter the email address and access token for the account you're using with Plasmic.
     Accept defaults.  
 
 3. Sync Plasmic project.
@@ -233,7 +243,7 @@ In this sample application, 3 pages will be created:
 1. Setup App.js.  
 
     ```bash
-    cd <path-to>/Plasmic_sample_app/src/
+    cd <path-to>/plasmic_sample_app/src/
     ```
     { .dollar }
 
@@ -329,9 +339,9 @@ https://cra.link/deployment
 
 ```
 
-After the build completes, a `build` directory will be created in your `Plasmic_sample_app` directory.  
+After the build completes, a `build` directory will be created in your `plasmic_sample_app` directory.  
 
-The directory structure under `Plasmic_sample_app/` should look like the following:  
+The directory structure under `plasmic_sample_app/` should look like the following:  
 
 ```bash
 .
@@ -346,7 +356,7 @@ The directory structure under `Plasmic_sample_app/` should look like the followi
 └── src
 ```
 
-And the directory structure under `Plasmic_sample_app/build/` should look like the following:  
+And the directory structure under `plasmic_sample_app/build/` should look like the following:  
 
 ```bash
 .
@@ -382,12 +392,12 @@ build/
     
     !!! success "Tip"
         - On your Linux PC, the plasmic sample applications are now located at:  
-        `<path-to>/Plasmic_samples_app/build`  
+        `<path-to>/plasmic_samples_app/build`  
         - We recommend deploying the application to the following directory on your EVK board:   
         `/usr/share/chromium_demo/`
         - Follow the instructions in [Getting Started - Step 4 in Option 2](../../getting_started/#option-2-for-linux-pc-ubuntu) to check where your SD card is mounted using the `#!bash lsblk` command.  
 
-    Create a new directory for the Plasmic sample application.  
+    Create a new directory for the plasmic sample application.  
 
     ```bash
     cd <sdcard-mount-point>/usr/share/chromium_demo/
@@ -395,19 +405,19 @@ build/
     { .dollar }
 
     ```bash
-    sudo mkdir Plasmic_sample_app 
+    sudo mkdir plasmic_sample_app 
     ```
     { .dollar }
 
-    Copy the Plasmic sample application files:
+    Copy the plasmic sample application files:
 
     ```bash
-    cd <path-to>/Plasmic_sample_app
+    cd <path-to>/plasmic_sample_app
     ```
     { .dollar }
 
     ```bash
-    sudo cp -r build/ <sdcard-mount-point>/usr/share/chromium_demo/Plasmic_sample_app
+    sudo cp -r build/ <sdcard-mount-point>/usr/share/chromium_demo/plasmic_sample_app
     ```
     { .dollar }
 
@@ -419,12 +429,12 @@ build/
     --8<-- "./docs/wiki/_codes/plasmic/serve-python3.py"
     ```
     !!! success "Tip"
-        For convenience, place `serve-python3.py` in `<sdcard-mount-point>/usr/share/chromium_demo/Plasmic_sample_app/build/` on your target board. 
+        For convenience, place `serve-python3.py` in `<sdcard-mount-point>/usr/share/chromium_demo/plasmic_sample_app/build/` on your target board. 
 
     The directory structure at
-`<sdcard-mount-point>/usr/share/chromium_demo/Plasmic_sample_app` on your target board should look like this:  
+`<sdcard-mount-point>/usr/share/chromium_demo/plasmic_sample_app` on your target board should look like this:  
     ```bash
-    Plasmic_sample_app/
+    plasmic_sample_app/
     └── build/
         ...
         ├── index.html
@@ -452,7 +462,7 @@ Please refer to [Step 2: Deploy Sample Applications](../../hmi_applications/#ste
     Start server.
 
     ```bash
-    cd usr/share/chromium_demo/Plasmic_sample_app
+    cd /usr/share/chromium_demo/plasmic_sample_app/build
     ```
     {: .hash }  
 

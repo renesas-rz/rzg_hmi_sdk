@@ -3,11 +3,10 @@
 !!! abstract "Page Information"
     The information provided on this page has been verified using the following SDK versions and evaluation kits (EVKs):
 
-    - ***HMI SDK v3.4.0.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G3E EVK***
-    - ***HMI SDK v3.4.1.0 (Yocto 5.0.9 (scarthgap), kernel 6.1) using RZ/G2L and RZ/G2LC EVK***
     - ***HMI SDk v3.5.0.1 (Yocto 5.0.14 (scarthgap), kernal 6.12) using RZ/G3L***
+    - ***HMI SDK v3.4.2.0 (Yocto 5.0.14 (scarthgap), kernel 6.1) using RZ/G2L, RZ/G2LC, and RZ/G3E EVKs***
 
-    Last updated: ***Sep 18, 2026***
+    Last updated: ***Dec. 18, 2026***
 
 This page describes how to change display resolution for weston (window manager).
 

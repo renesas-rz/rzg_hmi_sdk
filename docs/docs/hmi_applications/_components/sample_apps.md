@@ -10,11 +10,12 @@ Their source code can be downloaded from the GitHub links listed in the table be
     +--------------+--------------------------------------------+---------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------+
     | Type         | Sample Applications                        | Target Device                         | Source Code URL                                                                                                                       |
     +==============+============================================+=======================================+=======================================================================================================================================+
-    |              | LVGL Sample Program for Image Display      | RZ/G3L                                | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_img_disp){: target=_blank }          |
+    |              | LVGL Sample Program for Image Display      | RZ/G2L, RZ/G2LC, RZ/G2UL,             | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_img_disp){: target=_blank }          |
+    |              |                                            | RZ/G3E, RZ/G3L                        |                                                                                                                                       |
     |              +--------------------------------------------+---------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------+
-    | LVGL         | LVGL Sample Program for Audio Playback     | RZ/G3L                                | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_audio_playback){: target=_blank }    |
+    | LVGL         | LVGL Sample Program for Audio Playback     | RZ/G2L, RZ/G2LC, RZ/G3E, RZ/G3L       | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_audio_playback){: target=_blank }    |
     |              +--------------------------------------------+---------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------+
-    |              | LVGL Sample Program for Video Playback     | RZ/G3L                                | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_video_playback){: target=_blank }    |
+    |              | LVGL Sample Program for Video Playback     | RZ/G2L, RZ/G3E, RZ/G3L                | [Link to GitHub](https://github.com/renesas-rz/rzg_hmi_sdk/tree/main/sample_app/lvgl/lvgl_sample_video_playback){: target=_blank }    |
     +--------------+--------------------------------------------+---------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------+
 
 The executable binaries are also available in the `bin` directory of each sample application, so you can run the samples without building them yourself.
@@ -32,6 +33,143 @@ If you choose to use the binaries, simply download them, skip Step 1, and start 
         
         If you download the HMI SDK Package and follow the [Getting Started](../getting_started/) setup instructions, you will find the toolchain installer script included in the package. Follow the steps below to install the toolchain for your board. <br>
 
+        === "RZ/G2L"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board|Toolchain Installer Script                                                        |Location                                          |
+                +============+==================================================================================+==================================================+
+                | RZ/G2L     |*rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2l-toolchain-5.0.14.sh* |*toolchain-installer_rzg2l_hmi-sdk_v3.4.2.0.zip*  |
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+
+            Unzip the package, and extract the installer.
+
+            Navigate to the directory where the HMI SDK Package was extracted.
+
+            ```bash
+            cd RTK0EF0195F03420SJ_rzg2l/
+            unzip toolchain-installer_rzg2l_hmi-sdk_v3.4.2.0.zip
+            ```
+            { .dollar }
+
+            Then, install the toolchain.
+
+            ```bash
+            cd toolchain-installer_rzg2l_hmi-sdk_v3.4.2.0/
+            sudo sh rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2l-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/poky/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
+
+        === "RZ/G2LC"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+-----------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board|Toolchain Installer Script                                                         |Location                                          |
+                +============+===================================================================================+==================================================+
+                | RZ/G2LC    |*rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2lc-toolchain-5.0.14.sh* |*toolchain-installer_rzg2lc_hmi-sdk_v3.4.2.0.zip* |
+                +------------+-----------------------------------------------------------------------------------+--------------------------------------------------+
+
+            
+            Unzip the package, and extract the installer.
+
+            Navigate to the directory where the HMI SDK Package was extracted.
+
+            ```bash
+            cd RTK0EF0195F03420SJ_rzg2lc/
+            unzip toolchain-installer_rzg2lc_hmi-sdk_v3.4.2.0.zip
+            ```
+            { .dollar }
+
+            Then, install the toolchain.
+
+            ```bash
+            cd toolchain-installer_rzg2lc_hmi-sdk_v3.4.2.0/
+            sudo sh rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2lc-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/poky/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
+
+        === "RZ/G2UL"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+------------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board|Toolchain Installer Script                                                          |Location                                          |
+                +============+====================================================================================+==================================================+
+                | RZ/G2UL    |*rz-vlp-glibc-x86_64-core-image-minimal-cortexa55-smarc-rzg2ul-toolchain-5.0.14.sh* |*toolchain-installer_rzg2ul_hmi-sdk_v3.4.2.0.zip* |
+                +------------+------------------------------------------------------------------------------------+--------------------------------------------------+
+
+            Unzip the package, and extract the installer.
+
+            Navigate to the directory where the HMI SDK Package was extracted.
+
+            ```bash
+            cd RTK0EF0195F03420SJ_rzg2ul/
+            unzip toolchain-installer_rzg2ul_hmi-sdk_v3.4.2.0.zip
+            ```
+            { .dollar }
+
+            Then, install the toolchain as follows:
+
+            ```bash
+            cd toolchain-installer_rzg2ul_hmi-sdk_v3.4.2.0/
+            sudo sh rz-vlp-glibc-x86_64-core-image-minimal-cortexa55-smarc-rzg2ul-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/poky/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
+
+        === "RZ/G3E"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board| Toolchain Installer Script                                                       | Location                                         |
+                +============+==================================================================================+==================================================+
+                | RZ/G3E     |*rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg3e-toolchain-5.0.14.sh* |*toolchain-installer_rzg3e_hmi-sdk_v3.4.2.0.zip*  |
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+
+            Unzip the package, and extract the installer.
+
+            Navigate to the directory where the HMI SDK Package was extracted.
+
+            ```bash
+            cd RTK0EF0195F03420SJ_rzg3e/
+            unzip toolchain-installer_rzg3e_hmi-sdk_v3.4.2.0.zip
+            ```
+            { .dollar }
+
+            Then, install the toolchain.
+
+            ```bash
+            cd toolchain-installer_rzg3e_hmi-sdk_v3.4.2.0/
+            sudo sh rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg3e-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/poky/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
+
         === "RZ/G3L"
 
             !!! content-wrapper no-indent table-no-sort table-no-hover ""
@@ -47,7 +185,7 @@ If you choose to use the binaries, simply download them, skip Step 1, and start 
             Navigate to the directory where the HMI SDK Package was extracted.
 
             ```bash
-            cd RTK0EF0195F03500SJ_rzg3l/
+            cd RTK0EF0195F03501SJ_rzg3l/
             unzip toolchain-installer_rzg3l_hmi-sdk_v3.5.0.1.zip
             ```
             { .dollar }
@@ -65,8 +203,6 @@ If you choose to use the binaries, simply download them, skip Step 1, and start 
 
                 The default `<path-to-toolchain>` is `#!bash /opt/poky/5.0.14`, which is used in the instructions below.
                 If you set the target directory manually, please remember to update the path accordingly in the next step.
-
-
         
 
     *  When Using the **HMI SDK Yocto Build Package**
@@ -75,6 +211,102 @@ If you choose to use the binaries, simply download them, skip Step 1, and start 
 
         !!! success "Tip"
             `#!bash ${WORK}` refers to the directory you set in <span style="color: var(--renesas-primary-color-fg-blue);">*Step 2-3. Set environment variables*</span> in [Building the HMI SDK with Yocto](../building_the_hmi_sdk_with_yocto/#step-2-build-hmi-sdk-with-yocto).
+
+        === "RZ/G2L"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board|Toolchain Installer Script                                                        |Location                                          |
+                +============+==================================================================================+==================================================+
+                | RZ/G2L     |*rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2l-toolchain-5.0.14.sh* |*${WORK}/build/tmp/deploy/sdk/*                   |
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+
+            Install the toolchain.
+
+            ```bash
+            cd ${WORK}/build/tmp/deploy/sdk/
+            sudo sh rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2l-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/rz-vlp/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
+
+        === "RZ/G2LC"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+-----------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board|Toolchain Installer Script                                                         |Location                                          |
+                +============+===================================================================================+==================================================+
+                | RZ/G2LC    |*rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2lc-toolchain-5.0.14.sh* |*${WORK}/build/tmp/deploy/sdk/*                   |
+                +------------+-----------------------------------------------------------------------------------+--------------------------------------------------+
+
+            Install the toolchain.
+
+            ```bash
+            cd ${WORK}/build/tmp/deploy/sdk/
+            sudo sh rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg2lc-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/rz-vlp/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
+
+        === "RZ/G2UL"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+------------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board|Toolchain Installer Script                                                          |Location                                          |
+                +============+====================================================================================+==================================================+
+                | RZ/G2UL    |*rz-vlp-glibc-x86_64-core-image-minimal-cortexa55-smarc-rzg2ul-toolchain-5.0.14.sh* |*${WORK}/build/tmp/deploy/sdk/*                   |
+                +------------+------------------------------------------------------------------------------------+--------------------------------------------------+
+            
+            Install the toolchain.
+
+            ```bash
+            cd ${WORK}/build/tmp/deploy/sdk/
+            sudo sh rz-vlp-glibc-x86_64-core-image-minimal-cortexa55-smarc-rzg2ul-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/rz-vlp/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
+
+        === "RZ/G3E"
+
+            !!! content-wrapper no-indent table-no-sort table-no-hover ""
+
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+                |Target Board| Toolchain Installer Script                                                       | Location                                         |
+                +============+==================================================================================+==================================================+
+                | RZ/G3E     |*rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg3e-toolchain-5.0.14.sh* | *${WORK}/build/tmp/deploy/sdk/*                  |
+                +------------+----------------------------------------------------------------------------------+--------------------------------------------------+
+
+            Install the toolchain.
+
+            ```bash
+            cd ${WORK}/build/tmp/deploy/sdk/
+            sudo sh rz-vlp-glibc-x86_64-core-image-weston-cortexa55-smarc-rzg3e-toolchain-5.0.14.sh
+            ```
+            { .dollar }
+
+            !!! success "Tip"
+                Please set the directory for installing the toolchain.
+
+                The default `<path-to-toolchain>` is `#!bash /opt/rz-vlp/5.0.14`, which is used in the instructions below.
+                If you set the target directory manually, please remember to update the path accordingly in the next step.
 
         === "RZ/G3L"
 
@@ -116,6 +348,7 @@ If you choose to use the binaries, simply download them, skip Step 1, and start 
     { .dollar }
 
 
+
 3. Get the sample application source code.
 
     Navigate to the directory where you want to store the source code.
@@ -144,6 +377,34 @@ If you choose to use the binaries, simply download them, skip Step 1, and start 
             | `#!bash lvgl/lvgl_sample_video_playback`    | LVGL Sample Application for Video Playback |
 
 5.  Build sample applications.
+
+    === "RZ/G2L"  
+
+        ```bash
+        MACHINE=smarc-rzg2l make
+        ```
+        { .dollar }
+
+    === "RZ/G2LC"    
+
+        ```bash
+        MACHINE=smarc-rzg2lc make
+        ```
+        { .dollar }    
+
+    === "RZ/G2UL"   
+
+        ```bash
+        MACHINE=smarc-rzg2ul make
+        ```
+        { .dollar }
+
+    === "RZ/G3E"
+
+        ```bash
+        MACHINE=smarc-rzg3e make
+        ```
+        { .dollar }
 
     === "RZ/G3L"
 
@@ -181,9 +442,20 @@ If you choose to use the binaries, simply download them, skip Step 1, and start 
     !!! note
         Refer to [EVK Peripheral Setup](../hmi_applications/#evk-peripheral-setup) for details.
 
-    === "RZ/G3L"
+    === "RZ/G2L"
+        *RJ45 ports* Ethernet 0 (CN9) and Ethernet 1 (CN8) are available; either port can be used.
+
+    === "RZ/G2LC"
+        RJ45 ports is Ethernet 0 (CN9).
+
+    === "RZ/G2UL"
+        *RJ45 ports* Ethernet 0 (CN9) and Ethernet 1 (CN8) are available; either port can be used.
+
+    === "RZ/G3E"
         Ethernet 0 and Ethernet 1 are available; either port can be used.
 
+    === "RZ/G3L"
+        Ethernet 0 and Ethernet 1 are available; either port can be used.
 
     Press and hold the power button (red button) for 1 second to turn on the EVK board.    
 
